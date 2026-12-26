@@ -27,5 +27,10 @@ git clone git@github.com:vbmars/h3.git workbuddy-experience
 1. **每次用户要求「总结」时，必须把总结上传到本仓库**（`notes/YYYY-MM-DD-主题.md`，并在本 README 的 `notes/` 索引中补一行）。
 2. 同时同步可能更新的资产：`skills/`、`brand/`、`youtube/`、`logs/`（改了什么传什么）。
 3. 上传前脱敏：不写服务器域名、IP、端口、密码、token、cookie；主机统一 `<GPU_HOST>`，端口统一 `<GPU_PORT>`。
-4. 推送方式：本机 SSH key `~/.ssh/id_ed25519` 已授权 `vbmars`，在仓库工作副本内 `git add -A && git commit && git push` 即可（HTTPS 连接器只有只读权限，写入一律走 SSH）。
-5. 命名：`notes/YYYY-MM-DD-主题.md`；同日多主题加序号后缀。
+4. **先同步再改，只增不删（防覆盖）**：
+   - 新会话/新工作区第一次上传，先 `git clone git@github.com:vbmars/h3.git` 得到最新副本；已有副本先 `git pull --rebase origin main`（或 `git fetch && git rebase origin/main`），确认 `git status` 干净再放新文件。
+   - 只新增文件或在原文后追加；**不删除、不重写**别人/以前会话的笔记、脚本、资产；要修正旧文件就基于最新版小改动并在 commit message 里写明。
+   - **禁止 `git push --force` / `--force-with-lease`、禁止 `git reset --hard` 已推送提交、禁止对已推送历史 `--amend`**；push 被拒（non-fast-forward）说明远端更新，先 `pull --rebase` 合并再推。
+   - 提交前 `git log --oneline -3` 看一眼，提交后 `git ls-remote origin main` 核对远端已前进。
+5. 推送方式：本机 SSH key `~/.ssh/id_ed25519` 已授权 `vbmars`，在仓库工作副本内 `git add -A && git commit && git push` 即可（HTTPS 连接器只有只读权限，写入一律走 SSH）。
+6. 命名：`notes/YYYY-MM-DD-主题.md`；同日多主题加序号后缀；主题不同就是不同文件，天然不会互相覆盖。
