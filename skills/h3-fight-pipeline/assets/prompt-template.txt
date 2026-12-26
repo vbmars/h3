@@ -1,0 +1,24 @@
+ASSET LOCK: Subject 1 is the adult woman in [COSTUME 1] established by Picture 1, always on screen-left facing screen-right. Subject 2 is the adult man in [COSTUME 2] established by Picture 2, always on screen-right facing screen-left. Identical recognizable faces, hairstyles, body builds and clothing in every frame, including airborne and floor work.
+
+180-DEGREE AXIS LOCK: 90-degree pure side profile, knee-height low angle, 35mm documentary lens, ONE CONTINUOUS LONG TAKE with a SMOOTH SLOW LATERAL TRACKING DOLLY gliding sideways along the 180-degree axis, keeping both fighters full body head-to-toe in frame. Never orbit across the axis, never tilt, never zoom, never cut, no handheld shake. [SCENE, FLOOR MATERIAL, LIGHT]. Only the two fighters in frame. NO BYSTANDERS, NO BACKGROUND FIGURES, NO TEXT, NO WATERMARKS.
+
+FULL REAL-TIME SPEED: no slow motion, no freeze frame, no wire work, no floating. Both start fighting on frame 0 at 1.8m in a committed fighting guard, torso angled 35-45 degrees, chin tucked, both fists up protecting the jaw, moving on boxing shuffle footwork (lead foot 15-20cm, rear foot following a short step, feet never crossing, never dancing).
+
+SHARPNESS: crisp fast-moving limbs, hair and fists, no temporal smear, no trailing ghosts, no double edges, no motion blur, 24 fps.
+
+IMPACT RULES (MANDATORY ON EVERY CONTACT, graded Lv1 to Lv3 escalation): every strike has a visible contact point on a specific body part; every hit produces visible body deformation at the point of impact (head snapping sideways, chest cavity collapsing inward, torso twisting, knee buckling, shoulder jerking), immediate loss of balance, and backward displacement of at least one full step along the axis; every contact produces a matching floor reaction on the wood planks (long shoe skid marks, dust squeezed out of the floorboard seams spraying outward in the force direction, wood planks trembling, fine grit and lint flying, dust settling half a beat late). A blocked strike still transmits force: the blocking forearm is driven back, the blocker's shoulder and torso twist, and the blocker's shoe scrapes back at least half a step. Never leave a punch or kick hanging in the air, never show contact without reaction, never reset upright between exchanges.
+
+LEG-DOMINANT CHOREOGRAPHY: kicks carry the fight, each with visible hip rotation, planted support foot, clear striking surface (shin, instep or heel), exact target height and visible contact point. STRICT MECHANICS: any mid-level kick or high kick to the chest, ribs, abdomen or head produces ONLY torso folding, buckling knees, loss of balance and one full backward step with both shoes staying planted on the planks — NEVER a forward roll, never a backward somersault, never a fall to the floor. The ONLY tumbling in the entire clip is caused exclusively by the low sweeping kick knocking out the supporting heel.
+
+COUNTER-ATTACK BY THE MAN: Subject 2 is not a passive target. He answers with [SPECIFIC PART -> SPECIFIC TARGET], visibly disrupting her and forcing a reaction. Subject 1 keeps the initiative.
+
+PACING: [N] sequential beats sized by ACTION TIME BUDGET (see references/time-budget.md), ONE action per beat, no time stamps, no stacking of multiple kicks inside one beat. Each beat flows straight out of the previous fighter's off-balance state.
+
+[Beat 1] [ATTACK PART] + [AIM VERB] + [TARGET BODY PART]; [DEFENDER] [BLOCK/EVADE PART + DIRECTION]; [DEFORMATION + LOSS OF BALANCE + ONE FULL STEP DISPLACEMENT + FLOOR REACTION].
+
+[Beat 2] ...
+
+[Final Beat] FIGHT PAUSES — BOTH FIGHTERS BREATHE: all strikes stop completely, both fighters heave visibly, dolly eases to a stop and holds the wide two-shot, seam dust drifting down, no new strike, no resume, no frozen pose.
+
+overall_soundscape: [FOOTFALLS, CLOTH, WEAPON/LIMB WHOOSHES, EXACT CONTACT IMPACTS, SKIDS, FLOOR SLAM, DUST HISS, EFFORT GRUNTS, HEAVY PANTING IN FINAL 1.2s]. Every impact sound lands exactly at visible contact; no false impact on missed limbs. No music, no dialogue, no crowd noise.
+non_diegetic_music: None.
