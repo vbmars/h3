@@ -2,40 +2,30 @@
 
 每次重要实战的**问题 → 解法 → 效果**、可复用的 Skill、脚本与品牌资产都沉淀在这里，永久保存、跨会话可查。
 
-## 直接能读的
-
-- [`notes/2026-12-26-H3三定法.md`](notes/2026-12-26-H3三定法.md) —— 本轮核心总结：三定法（定脸 / 定影 / 定势）+ 视频传播与双语字幕工艺 + 踩坑清单
-
-## 完整资料包（压缩归档）
-
-其余文件（Skill 全文、闸门脚本、渲染引擎、品牌资产脚本、脱敏日志）在 `archive/` 里，分卷 base64 存放：
-
-```bash
-cat archive/2026-12-26-bundle.tar.xz.b64.part-* | tr -d '\r\n' | base64 -d > bundle.tar.xz
-tar -xJf bundle.tar.xz -C ./workbuddy-experience && ls -R workbuddy-experience
-```
-
-解压后的目录：
+## 目录
 
 | 路径 | 内容 |
 | --- | --- |
-| `notes/` | 经验总结（本文档同款） |
-| `skills/h3-fight-pipeline/` | H3 格斗/动作视频生产 Skill：`SKILL.md` + 5 篇 references + 6 个闸门/派生脚本 + 提示词模板/判分卡 |
-| `brand/` | 「云智慧」品牌徽记默认佩戴规范（`README.md`、`stamp.py`） |
-| `youtube/` | 视频渲染引擎 `engine.py`、13 镜分镜 `shots_v3.py`、入口 `run.py` |
-| `logs/2026-12-26.md` | 当日工作日志（已脱敏：GPU 服务器地址替换为 `<GPU_HOST>`） |
+| [`notes/`](notes/) | 经验总结：`2026-12-26-H3三定法.md`（三定法：定脸 / 定影 / 定势 + 视频传播与双语字幕工艺 + 踩坑清单） |
+| [`skills/h3-fight-pipeline/`](skills/h3-fight-pipeline/) | H3 格斗/动作视频生产 Skill：`SKILL.md` + 5 篇 `references/`（去拖影、小脸、力学与向量、SOP、时间预算）+ 6 个 `scripts/` 闸门/派生脚本 + `assets/`（提示词模板、判分卡） |
+| [`brand/`](brand/) | 「云智慧」品牌徽记默认佩戴规范：`README.md`、`stamp.py`、`yunzhihui_logo.png`（透明底 810×492）、`yunzhihui_logo_dark.png` |
+| [`youtube/`](youtube/) | 技术分享视频渲染引擎：`engine.py`（底图/卡片/多图 spotlight/edge-tts 词级时间戳/硬字幕合成）、`shots_v3.py`（13 镜文案与旁白）、`run.py`（入口） |
+| [`logs/`](logs/) | 工作日志：`2026-12-26.md`（已脱敏：GPU 服务器地址替换为 `<GPU_HOST>`，端口替换为 `<GPU_PORT>`） |
 
-> 说明：PNG 原徽记（`yunzhihui_logo.png` / `yunzhihui_logo_dark.png`）体积大，未入包；本机永久位置 `~/.workbuddy/assets/brand/`，源文件 `calculus-scripts/publish-kit/云标志_Wz定稿_透明.png`。
+## 快速上手
 
-## 维护规范（写入长期规范）
+```bash
+git clone git@github.com:vbmars/h3.git workbuddy-experience
+```
 
-1. **每次用户要求「总结」时，必须把总结上传到本仓库**（`notes/YYYY-MM-DD-主题.md` 直接放，或并入压缩包并在 README 索引）。
-2. 上传前脱敏：不写服务器域名、IP、密码、token、cookie；主机统一写作 `<GPU_HOST>`。
-3. 命名：`notes/YYYY-MM-DD-主题.md`；同日多主题加序号后缀。
-4. 大文件/二进制：`tar -cJf` 后 base64 分卷（每卷 4 字符对齐），README 写清一行恢复命令。
+- 写格斗提示词 / 过闸门 → 读 `skills/h3-fight-pipeline/SKILL.md`
+- 给任意视频加「云智慧」角标 → 看 `brand/README.md`，用 `brand/stamp.py` 的 `stamp(im, x, y, h, name, title, title_en)`
+- 复刻双语字幕 + 神经 TTS + 逐图高亮 → 看 `youtube/engine.py`（`base_canvas` / `draw_spot` / `_tts_one` / `render_all`）
 
-## 常用入口
+## 维护规范
 
-- 写格斗提示词 / 过闸门：`skills/h3-fight-pipeline/SKILL.md`
-- 给任意视频加「云智慧」角标：`brand/README.md` + `brand/stamp.py`
-- 复刻双语字幕 + 神经 TTS + 逐图高亮：`youtube/engine.py`（`base_canvas` / `draw_spot` / `_tts_one` / `render_all`）
+1. **每次用户要求「总结」时，必须把总结上传到本仓库**（`notes/YYYY-MM-DD-主题.md`，并在本 README 的 `notes/` 索引中补一行）。
+2. 同时同步可能更新的资产：`skills/`、`brand/`、`youtube/`、`logs/`（改了什么传什么）。
+3. 上传前脱敏：不写服务器域名、IP、端口、密码、token、cookie；主机统一 `<GPU_HOST>`，端口统一 `<GPU_PORT>`。
+4. 推送方式：本机 SSH key `~/.ssh/id_ed25519` 已授权 `vbmars`，在仓库工作副本内 `git add -A && git commit && git push` 即可（HTTPS 连接器只有只读权限，写入一律走 SSH）。
+5. 命名：`notes/YYYY-MM-DD-主题.md`；同日多主题加序号后缀。
