@@ -1,0 +1,55 @@
+# TODO — 当前进度与待办（活文档）
+
+> **给新会话**：先跑 `python ~/.workbuddy/skills/experience-relay/scripts/exp.py start`（自动 clone/拉取并打印本文件摘要），再读你需要的 `notes/` / `skills/`。
+> **收尾时必做**：① 改本文件的勾选状态、补「交接记录」；② 新经验写 `notes/YYYY-MM-DD-主题.md`；③ `exp.py push "..."`。
+> 本文件是仓库里**唯一允许原地改状态**的活文档；其余文件只新增/追加，不删不重写（防覆盖）。
+> 更新日期：2026-12-27
+
+## 当前主线
+
+1. 《H3 实战 · 三定法》技术分享成片已渲染完成（1920×1080 / 5:30 / 中英双语），**等用户手动上传 YouTube 后回填链接并归档**。
+2. Tela 0.6.1 + ComfyUI-Mie-Tela 0.28.0 已评估，**尚未动任何环境**；下一步是平行环境 + 「定势」（latent 续接）实验。
+
+## 进行中 / 等待用户
+
+- [ ] **YouTube 上传收尾**（等用户给视频链接）：链接回填 `README.md`；把成片 mp4、封面 `thumbnail_三定法_1280x720.jpg`、3 个 SRT、`upload_pack.md` 复制进仓库 `youtube/` 归档。素材在本工作区 `research/youtube/upload_kit/`（成片 `research/youtube/H3实战_三定法_小脸_拖影_武打_中英双语.mp4`，17.2MB）。备注：+86 手机号可在 youtube.com/verify 验证后启用自定义缩略图。
+
+## 待办队列（按优先级；做前先读对应 notes / 引用）
+
+### P0 — 定势：验证能否突破 4.5s 定格
+- [ ] **T-01 平行环境**：新 ComfyUI 副本端口安装 ComfyUI-Mie-Tela 0.28.0 + Tela 0.6.1；保留 `/opt/tela0522` 回退；先查 GPU 架构（驱动支持的 sm 版本）与 host 内存、确认 ≥45.84 GiB 还是 32 GB。**严禁原地 `git pull` 旧插件/覆盖 `/opt/tela0522`**（旧环境有 57 项定制补丁 + 窗口/续写参数）。先小样跑通再上全片。
+- [ ] **T-02 v13 续接实验（定势）**：同一 v11 提示词 + 潜空间续接（`Load Latent From Output` + `Prepare Continuation` + `Join H3 Segments`）+ `Prefix Noise ≈0.05`；目标是第二段不再「重启动作编排 / 打完再站起来打第二轮」，拿到连续 10s 一轮完整武打而不是截 0–4.5s 定格。过四道闸（hit_reality / impact / desmear / time_budget）后抽帧对比第 5–10 秒。
+
+### P1 — 定脸 / 定影放大器 A/B（结论待重测）
+- [ ] **T-03 定脸 A/B**：同一婚礼 7 人 1MP 基线三路对比：① 2MP 原生重渲 + Lanczos 0.5×（现 SOP）② 1MP + RelayVSR×2（官方 73 帧 736×1312→1472×2624 ≈3s）③ 1MP + SeedVR2-7B。判脸区清晰度/手指/耗时，决定「定脸」SOP 是否改写。
+- [ ] **T-04 定影 A/B**：v9/v11 的 V2 Desmear 结果上再加 RelayVSR，确认只是提清、不重新生出鬼影；否则定影流程不动。原则：V2 Desmear 治时序拖影，不是空间放大。
+- [ ] **T-05 备选放大器**：TaoMate RefVSR（Ref2VA 链式）、Native Upscale（Pika 4+2，Stage 2 Spark 预热）——仅在改走 Ref2VA 链路时评估。
+
+### P2 — 效率 / 素材
+- [ ] **T-06 Plato Key 小编码器**：仅无台词动作镜头试（省 ~22GB 编码器、冷编码 8–9.7s→2–2.3s）；**有对白/要读准词一律保留 32B**；试前先用 `calibrate_plato_key.py` 用自己的语料校准。注意：仅 0.6.1+32GB 实机未验证。
+- [ ] **T-07 Ideogram 4.6**：只考虑做封面底图 / 角色设定图（再进 RefMod 锁定）；字幕/文字/logo 仍走 Pillow；核对 Dev 权重 non-commercial 许可。
+- [ ] **T-08 RefMod 存档**：把同一角色/场景压成 latent 存档（200–550KB `.safetensors`）替换 RefPack 的长期方向；`FL2VA` 不接受 RefMod；旋转手机源要重做。
+- [ ] **T-09 Viggle Remake**：把通过的 v11 动作当「表演模板」换人/换景的备选（720p 级，独立 CLI 不常驻）。
+
+### P2 — 归档 / 工具
+- [ ] **T-10 验证接力协议**：下一次新对话开场按 `exp.py start` 流程走，确认能接上（本次协议的实测验收）。
+- [ ] **T-11 旧副本处理**：`research/../github_sync/workbuddy-experience/`（工作区旧 clone）只作备份，不再作为工作副本；确认无人在用后可删除或保留。
+
+## 已定结论（不要重复讨论）
+
+- 三定法：**定脸**=2MP 原生重渲 + 关 Turbo/减 LoRA/提步数 + RefPack 锁人 + Lanczos 降回，放大器不能替代；**定影**=禁模糊词 + `SHARPNESS` + 锁机位，已糊走 V2 Desmear + 73 帧窗口；**定势**=受力→后仰→失衡→坐倒→余波因果链，禁止空翻转体，四道闸门卡关。
+- 双窗 141+141 长片第二窗会重启动作编排；单窗 243 帧不重启但力学变软（v12 未采用）。所以当前成片取 v11 0–4.5s 定格。
+- 32GB vGPU 预算线：Pass-2 tokens ≈ 306 × working_frames，> ~60K（≈175 帧）必 OOM → 73 帧窗口。
+- 品牌：所有视频左上角默认佩戴「云智慧」logo（`brand/`，高 34px @1080p，0.96 透明）。
+- 经验仓库公开：只写 `<GPU_HOST>` / `<GPU_PORT>`，真实连接信息只在本机用户级 `MEMORY.md` 与历史会话里；新机器接手请直接问用户。
+
+## 环境入口（本机）
+
+- 唯一工作副本：`C:/Users/Administrator/.workbuddy/experience`（= `vbmars/h3`，SSH key `~/.ssh/id_ed25519`）
+- 接力工具：`~/.workbuddy/skills/experience-relay/scripts/exp.py`（用法 `exp.py --help`）
+- Skill：`~/.workbuddy/skills/h3-fight-pipeline/`；品牌：`~/.workbuddy/assets/brand/`；YouTube 工程：`C:/Users/Administrator/WorkBuddy/2026-12-23-08-21-13/research/youtube/`
+- 本轮 Tela 评估原文：`notes/2026-12-27-经验接力协议.md` 里有 Tela 0.6.1 要点表；详细追查见历史会话日志 `logs/2026-12-26.md`
+
+## 交接记录（只追加，最新在下）
+
+- **2026-12-27**：搭好经验接力体系——新增 `TODO.md`（本文件）、`relay/exp.py`、用户级 Skill `experience-relay`、笔记 `notes/2026-12-27-经验接力协议.md`；工作副本统一到 `~/.workbuddy/experience`。未动 GPU 服务器与生成环境。
