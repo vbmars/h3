@@ -18,8 +18,11 @@ python ~/.workbuddy/skills/experience-relay/scripts/exp.py start
 ## 开场（每次接手 / 用户提到续做、待办、经验时）
 
 1. 跑 `exp.py start`：会 pull 最新并打印「当前主线 + 未完成待办 + 最近提交」。
-2. 按需读 `~/.workbuddy/experience/notes/` 相关笔记与 `skills/`；`skills/h3-fight-pipeline/` 管提示词与四道闸门，`brand/` 管云智慧 logo。
-3. 向用户确认要做哪条 `T-xx`（或按其新指令），然后把该条在 `TODO.md` 勾成进行中再开工。
+2. **首条回复必须贴出握手行**（`exp.py handshake` 输出，形如 `接力握手 | head=xxxxxxx | todo32=xxxxxxxx | 未完成=N | 首条=T-xx …`），让用户一眼核对「真读到了最新仓库」。用户也可在任意终端跑同一命令比对。
+3. 按需读 `~/.workbuddy/experience/notes/` 相关笔记与 `skills/`；`skills/h3-fight-pipeline/` 管提示词与四道闸门，`brand/` 管云智慧 logo。
+4. 向用户确认要做哪条 `T-xx`（或按其新指令），然后把该条在 `TODO.md` 勾成进行中再开工。
+
+**没接上时的补救**：如果回复里没有握手行、说错当前主线或待办编号，或根本不知道 `~/.workbuddy/experience`、`exp.py`，就是没接上 → 让它读 `~/.workbuddy/skills/experience-relay/SKILL.md` 并重跑 `exp.py start`。
 
 ## 收尾（每次做完实质工作 / 用户说「总结」）
 

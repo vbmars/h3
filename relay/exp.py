@@ -5,6 +5,7 @@
   python exp.py start               # 确保仓库最新 + 打印接手摘要（当前主线 / 未完成待办 / 最近提交）
   python exp.py pull                # 仅拉取（pull --rebase --autostash origin main）
   python exp.py todo                # 只列 TODO.md 里未完成的事项
+  python exp.py handshake           # 输出「接力握手」指纹（新对话开场报给你，比对是否读到最新）
   python exp.py sync-assets         # 把本机权威资产复制进仓库（skill / 品牌 / youtube 脚本）
   python exp.py push "提交说明"     # 脱敏扫描 → pull --rebase → commit → push → 校验远端
 
@@ -14,6 +15,7 @@
   - 禁止 force push / reset --hard 已推送提交 / --amend 已推送历史；push 被拒就 rebase 后再推
   - 仓库公开：不得出现真实主机名/IP/端口/密码/token
 """
+import hashlib
 import os
 import re
 import shutil
@@ -123,6 +125,20 @@ def cmd_start():
     print("相关经验在 notes/ 与 skills/；收尾时务必：更新 TODO.md 状态/交接记录 → 新增 notes → exp.py push \"...\"")
 
 
+def cmd_handshake():
+    pull()
+    raw = open(os.path.join(REPO, "TODO.md"), "rb").read()
+    txt = raw.decode("utf-8", "replace")
+    head = git("rev-parse", "--short", "HEAD").stdout.strip()
+    digest = hashlib.sha256(raw).hexdigest()[:8]
+    opens = [ln.strip() for ln in txt.splitlines() if ln.strip().startswith("- [ ]")]
+    first = ""
+    if opens:
+        m = re.search(r"T-\d+", opens[0])
+        first = (m.group(0) if m else "") + " " + re.sub(r"\s+", " ", opens[0].lstrip("- [ ] "))[:34]
+    print(f"接力握手 | head={head} | todo32={digest} | 未完成={len(opens)} | 首条={first}")
+
+
 def cmd_todo():
     ensure()
     print_todo(only_open=True)
@@ -226,6 +242,8 @@ def main():
         print("pull 完成:", git("log", "--oneline", "-1").stdout.strip())
     elif cmd == "todo":
         cmd_todo()
+    elif cmd == "handshake":
+        cmd_handshake()
     elif cmd == "sync-assets":
         cmd_sync_assets()
     elif cmd == "push":

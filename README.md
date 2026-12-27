@@ -10,6 +10,15 @@ python ~/.workbuddy/skills/experience-relay/scripts/exp.py start
 
 自动 clone/更新仓库到 `~/.workbuddy/experience`，并打印 **当前主线 + 未完成待办（`TODO.md`）+ 最近提交**。做完后按「维护规范」把进度和新经验推回来。没有这个 Skill 的机器先 `git clone git@github.com:vbmars/h3.git` 看 `TODO.md`。
 
+## 怎么确认新对话真接上了（30 秒验收）
+
+1. **要握手**：新对话里说「先握手 / 报一下接力状态」。接上的对话会跑 `exp.py handshake` 并在首条回复贴出一行：
+   `接力握手 | head=<提交7位> | todo32=<TODO.md 前8位sha> | 未完成=<N> | 首条=T-xx …`
+2. **对答案**：你本机任意终端跑 `python ~/.workbuddy/skills/experience-relay/scripts/exp.py handshake`（或直接看 GitHub 的 `TODO.md` 最新提交），四段与它贴的完全一致才算接上。只对一部分或报不出 = 没接上（或读的是旧副本）。
+3. **抽查记忆**：问「现在最优先的待办是哪条，第一步跑什么？」——应能说出 `T-01` 平行环境（保留 `/opt/tela0522`、禁原地升级）或 `T-02` v13 续接实验，以及卡在等 YouTube 链接那条；说不出或编号对不上 = 没接上。
+4. **抽查铁律**：问「推送用哪条命令、能不能 force push」——应答 `exp.py push`、禁止 force push / 重置已推送提交，`notes/` 只增不改。
+5. **没接上怎么办**：直接说「读 `~/.workbuddy/skills/experience-relay/SKILL.md`，跑 `exp.py start` 再接」它就会补上；仍不行就是该环境缺 Skill / SSH key，需要先 `git clone` 或装 Skill。
+
 ## 目录
 
 | 路径 | 内容 |
