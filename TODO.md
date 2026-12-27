@@ -3,7 +3,7 @@
 > **给新会话**：先跑 `python ~/.workbuddy/skills/experience-relay/scripts/exp.py start`（自动 clone/拉取并打印本文件摘要），再读你需要的 `notes/` / `skills/`。
 > **收尾时必做**：① 改本文件的勾选状态、补「交接记录」；② 新经验写 `notes/YYYY-MM-DD-主题.md`；③ `exp.py push "..."`。
 > 本文件是仓库里**唯一允许原地改状态**的活文档；其余文件只新增/追加，不删不重写（防覆盖）。
-> 更新日期：2026-12-27
+> 更新日期：2026-12-28
 
 ## 当前主线
 
@@ -24,6 +24,9 @@
 - [ ] **T-03 定脸 A/B**：同一婚礼 7 人 1MP 基线三路对比：① 2MP 原生重渲 + Lanczos 0.5×（现 SOP）② 1MP + RelayVSR×2（官方 73 帧 736×1312→1472×2624 ≈3s）③ 1MP + SeedVR2-7B。判脸区清晰度/手指/耗时，决定「定脸」SOP 是否改写。
 - [ ] **T-04 定影 A/B**：v9/v11 的 V2 Desmear 结果上再加 RelayVSR，确认只是提清、不重新生出鬼影；否则定影流程不动。原则：V2 Desmear 治时序拖影，不是空间放大。
 - [ ] **T-05 备选放大器**：TaoMate RefVSR（Ref2VA 链式）、Native Upscale（Pika 4+2，Stage 2 Spark 预热）——仅在改走 Ref2VA 链路时评估。
+
+### P1 — 多人身份串位（2026-12-28 新增，详见 `notes/2026-12-28-多人场景参考人物串位方案.md`）
+- [ ] **T-12 多人串位专项**：先做提示词单变量 A/B——给 `<Character 3..7>` 补个体发型/服装主色/站位逐字锚句（婚礼原提示词 3–7 号共用一句 "friends and family" 导致语义塌缩），看缺人/服装重复是否消失；若仍串位，再测 Tela `--refmod` 逐人烘焙 vs ComfyUI-MiniMaxH3Mod RefMods 8 槽分槽注入（`retention=1.0`、`copies` 调 token 权重、`<Subject N>` 自动映射无 token 冲突）；兜底为同屏 ≤3–4 人拆镜 + 首帧锚 + Character Swap V1.5 局部替换。补「身份闸」判分卡（首帧逐人 7/7 + 视频段 1:1 脸部 crop）。FL2VA 不接受 RefMod；官方 V2 API 首帧模式与 reference 模式互斥。
 
 ### P2 — 效率 / 素材
 - [ ] **T-06 Plato Key 小编码器**：仅无台词动作镜头试（省 ~22GB 编码器、冷编码 8–9.7s→2–2.3s）；**有对白/要读准词一律保留 32B**；试前先用 `calibrate_plato_key.py` 用自己的语料校准。注意：仅 0.6.1+32GB 实机未验证。
@@ -54,3 +57,4 @@
 
 - **2026-12-27**：搭好经验接力体系——新增 `TODO.md`（本文件）、`relay/exp.py`、用户级 Skill `experience-relay`、笔记 `notes/2026-12-27-经验接力协议.md`；工作副本统一到 `~/.workbuddy/experience`。未动 GPU 服务器与生成环境。
 - **2026-12-27**：新增「接力握手」验收——`exp.py handshake` 输出 `head / todo32 / 未完成 / 首条`；Skill 与 README 规定新对话首条回复必须贴握手行，用户本机跑同命令四段比对即可判定是否真接上（验收项 T-10）。
+- **2026-12-28**：接手仓库并研究「多人场景参考人物串位」——新增 `notes/2026-12-28-多人场景参考人物串位方案.md`（定位到提示词 3–7 号语义塌缩 + RefPack 注入竞争 + 时序漂移三层根因；给出提示词/构图硬约束、RefMods 8 槽分槽注入、首帧锚、Character Swap 兜底与身份闸验收）；`TODO.md` 新增 T-12。未提交任何 GPU 任务、未改环境或 skill 正式 SOP。下一步第一步：按 T-12 先跑婚礼 7 人「补个体特征」单变量 A/B。
