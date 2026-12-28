@@ -12,6 +12,7 @@
 - ✅ 治：小脸五官软、手指/边缘糊、低分辨率 Face Melt（原生 1→2 MP，关 Turbo/LoRA，Lanczos 缩回）。
 - ❌ 不治：时间维拖影/双影（走 `h3-desmear.md`）；多人长片身份串位（走首帧 I2V 或拆 ≤3–4 人分镜，RefPack 只保证参考与首帧）。
 - 必须配 1:1 脸部 crop 验收，不能用缩小播放的观感代替。
+- **站位/构图必须逐帧锁定的镜头（如多人分散站位、首尾帧接力穿行），优先「事后视频超分 + Lanczos 缩回」而不是 2MP 原生重渲（2026-12-28 T-03 实测）**：SeedVR2-7B 事后超分与 1MP 基线逐帧构图/站位/人物间距完全对齐，细节明显更锐；2MP 原生重渲虽略锐，但改变原生分辨率与首帧 resize 会带来可见构图与人物间距漂移，破坏锚点衔接。详见 `notes/2026-12-28-婚礼7人穿行清晰度T03三路实测.md`。
 
 ## 1. 先分清两种「不清晰」
 
@@ -180,6 +181,7 @@ python $SK/downscale_lanczos_api.py \
 - `EndLoop.accumulate=true`（否则只回一帧）、`next_iteration_value` 接 `StartLoop.iter`（输出索引 0）。
 - `ResizeImageMaskNode`：`resize_type="scale dimensions"`、`width/height`=主线目标尺寸、`crop="disabled"`、`scale_method="lanczos"`（**用目标尺寸精确落回主线，不要写死 0.5×**，否则 1344×768 主线会错位）。
 - `CreateVideo.audio` 必须接 `GetVideoComponents.audio`（视频演示漏接 → 成片静音）。
+- **ComfyUI 0.49 降级路径（实测）**：`LoadVideo.file` 为 COMBO 下拉，只认 `<ComfyUI>/input/` 下的裸文件名（绝对路径与 `video/xxx.mp4` 均报 `Invalid video file`）；`StartLoop.mode` / `ResizeImageMaskNode.resize_type` 已改为 `COMFY_DYNAMICCOMBO_V3` 动态端口，旧 8 节点 API 报 `required_input_missing`。下采样本质是逐帧 Lanczos + 音轨保留，可直接用 `ffmpeg -nostdin -y -i <2mp.mp4> -vf "scale=<W>:<H>:flags=lanczos" -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a copy -movflags +faststart <out.mp4>` 等效完成（纯 CPU、数十秒、音轨不丢）。经 `ssh ... 'bash -s'` 从 stdin 喂脚本时，ffmpeg 必须带 `-nostdin` 以免吞掉后续命令。
 
 ### F5 · 三版同帧对照验收（唯一 oracle，必须 1:1 crop）
 
@@ -204,6 +206,7 @@ python $SK/downscale_lanczos_api.py \
 | 脸仍融 + 怀疑 LoRA | 第二轮单变量：同 2MP 下减/关 LoRA 重渲再对比（对应 C 版） |
 | 脸仍融且无 LoRA 因素 | 升档已到顶，则拆镜头（减少同屏人脸数、拉近景让脸占比 ≥110 px） |
 | 缺人/串脸/服装漂移 | ① 先补逐人座位表（唯一发型/服装主色/站位 + 房间锚句，消除语义塌缩）→ ② 把合照**真接进**视频段首帧（FL2VA/I2V，不是只当核对图）→ ③ 叠 7 人 Tela RefMod 冗余保险 → ④ 同屏 >8 人或仍失败才拆 ≤3–4 人短分镜 |
+| 站位/构图/人物间距必须逐帧不变，但画面整体偏软 | 不要走 2MP 原生重渲（会漂移）；走 SeedVR2-7B 事后视频超分再 Lanczos 缩回主线（`resolution=1088`、7B fp8、`blocks_to_swap=12`、VAE `decode_tiled=true`、`batch_size=5`、`temporal_overlap=2`，73 帧约 285s；`resolution=1536` 在 32GB 卡 OOM） |
 | 分辨率对但静音 | 检查 F4 的 `CreateVideo.audio` 是否接 `GetVideoComponents.audio` |
 
 ### F7 · 成本与纪律
