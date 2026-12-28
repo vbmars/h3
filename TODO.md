@@ -18,7 +18,7 @@
 
 ### P0 — 定势：验证能否突破 4.5s 定格
 - [ ] **T-01 平行环境**：新 ComfyUI 副本端口安装 ComfyUI-Mie-Tela 0.28.0 + Tela 0.6.1；保留 `/opt/tela0522` 回退；先查 GPU 架构（驱动支持的 sm 版本）与 host 内存、确认 ≥45.84 GiB 还是 32 GB。**严禁原地 `git pull` 旧插件/覆盖 `/opt/tela0522`**（旧环境有 57 项定制补丁 + 窗口/续写参数）。先小样跑通再上全片。
-- [ ] **T-02 v13 续接实验（定势）**：同一 v11 提示词 + 潜空间续接（`Load Latent From Output` + `Prepare Continuation` + `Join H3 Segments`）+ `Prefix Noise ≈0.05`；目标是第二段不再「重启动作编排 / 打完再站起来打第二轮」，拿到连续 10s 一轮完整武打而不是截 0–4.5s 定格。过四道闸（hit_reality / impact / desmear / time_budget）后抽帧对比第 5–10 秒。
+- [ ] **T-02 v13 续接实验（定势）**：同一 v11 提示词 + 潜空间续接（`Load Latent From Output` + `Prepare Continuation` + `Join H3 Segments`）+ `Prefix Noise ≈0.05`；目标是第二段不再「重启动作编排 / 打完再站起来打第二轮」，拿到连续 10s 一轮完整武打而不是截 0–4.5s 定格。过四道闸（hit_reality / impact / desmear / time_budget）后抽帧对比第 5–10 秒。**开工前先读 `notes/2026-12-28-latent-extend长篇技能沉淀.md` 与 Skill `h3-long-video`；在 T-02 出结论前，连续长镜头一律走已实测的 0.5.22 整镜一次窗口化路线。**
 
 ### P1 — 定脸 / 定影放大器 A/B（结论待重测）
 - [ ] **T-03 定脸 A/B（①③ 已实测，② 未测）**：同一婚礼 7 人 1MP 基线三路对比：① 2MP 原生重渲 + Lanczos 0.5×（现 SOP）② 1MP + RelayVSR×2（官方 73 帧 736×1312→1472×2624 ≈3s，本机缺专用权重）③ 1MP + SeedVR2-7B。2026-12-28 穿行 s1 三路 1:1 判读：**③ SeedVR2-7B `resolution=1088` + `blocks_to_swap=12` + Lanczos 缩回胜出**（285s，构图/站位与 1MP 逐帧一致、细节明显更锐）；① 2MP 原生虽略锐但构图/人物间距漂移，不适合站位锁定段。详见 `notes/2026-12-28-婚礼7人穿行清晰度T03三路实测.md`。待补 RelayVSR×2 与 8s 加长档验证后再改写定脸 SOP。
@@ -44,6 +44,7 @@
 
 - 三定法：**定脸**=2MP 原生重渲 + 关 Turbo/减 LoRA/提步数 + RefPack 锁人 + Lanczos 降回，放大器不能替代；**定影**=禁模糊词 + `SHARPNESS` + 锁机位，已糊走 V2 Desmear + 73 帧窗口；**定势**=受力→后仰→失衡→坐倒→余波因果链，禁止空翻转体，四道闸门卡关。
 - 双窗 141+141 长片第二窗会重启动作编排；单窗 243 帧不重启但力学变软（v12 未采用）。所以当前成片取 v11 0–4.5s 定格。
+- **长片路线**：H3 原生 `17k+5` 帧格；0.5.22 已实测首选「整镜一次窗口化」`141/39/warmup:2:5/local`（1195f/49.8s、736f/30.67s，边界帧差 0.59–1.12×）；禁止 10s 分段外部拼接（接缝 10–13×）与跨真实硬切窗口化。`--extend` 是增量 mask-bridge 续接、`:head` 才是往后续写，与 `--canvas` 互斥；57 项补丁不得 `git pull` 覆盖。详见 Skill `h3-long-video` 与 `notes/2026-12-28-latent-extend长篇技能沉淀.md`。
 - 32GB vGPU 预算线：Pass-2 tokens ≈ 306 × working_frames，> ~60K（≈175 帧）必 OOM → 73 帧窗口。
 - 品牌：所有视频左上角默认佩戴「云智慧」logo（`brand/`，高 34px @1080p，0.96 透明）。
 - 经验仓库公开：只写 `<GPU_HOST>` / `<GPU_PORT>`，真实连接信息只在本机用户级 `MEMORY.md` 与历史会话里；新机器接手请直接问用户。
@@ -68,3 +69,4 @@
 - **2026-12-28**：用户指出高清穿行成片第 9 秒多生成第 8 人（新娘与新郎间多一个灰衣人）、尾帧不自然、远处小脸待解决。逐帧诊断根因为原 s3 单段 p2→p3 位移+转向过大（2.30→2.50s 硬跳切、尾帧强行对齐挤出路人），且 7 RefMod 不阻止未登记路人、Sampler 无负向端口。v2 修复：新增 2 张锚图 p14（50mm 中近景覆盖远处 2/4 号）、p25（p2→p3 过渡机位），3 段拆 5 段短位移接力 `p0→p1→p14→p2→p25→p3`，正向提示词加 `EXACTLY SEVEN PEOPLE ... NO EIGHTH PERSON / NO BYSTANDERS`；1MP 12 帧验收全程 7/7、无第 8 人、末段平滑自然，再叠 SeedVR2-7B+缩回交付。新增 `notes/2026-12-28-婚礼穿行尾段多人修复与远处小脸覆盖.md`。踩坑：`LoadImage.image` 与 `LoadVideo.file` 均只认 input 目录裸文件名。未完：8s 追逐档人数闸未补；下一步第一步：视需把「短位移拆段+过渡锚图+正向人数闸」固化进多人穿行 SOP。
 - **2026-12-28**：用户指出「尽是莫名傻笑」「最后一秒还是第 8 人」，复检发现**真正病根在六张机位锚图自身**：旧锚图由 `laughing and waving` 生成且 `p3` 锚图本来就含第 8 人（后排灰衣两位），FL2VA 尾端把画面硬拉回锚图，仅改视频提示词无效。按 `guiji-wedding-mv` + `emotion-performance` 重写 15 秒克制叙事《最后一杯》（新郎敬最后一杯酒 + 七人各自收好桌边小东西；禁 laugh/smile/wave/clap 与 warm laughter 音轨），重生成全部 6 张锚图并写死 `NO SECOND PERSON IN A LIGHT GREY TOP`，末段 p3→p3 静止收尾；365 帧/15.25s 全段 7/7、无第 8 人、无傻笑。同步调研小脸：历史 2MP 局部重渲/机位层覆盖/事后超分边界；官方 Tela 0.5.26 新增 `--facefix`（mask 局部高细节重渲 + RefMod 锁身份）、`--latent-upscaler`、原生 `--upscaler relayvsr/seedvr2-7b`。本机 Tela 0.5.22 已支持 `--facefix`/`--upscaler`，权重齐全，但 ComfyUI 常驻占 31.98/32GiB，用户明确「不要」停服，未执行该路径。新增 `notes/2026-12-28-婚礼15秒故事叙事重写与小脸方案调研.md`。下一步第一步（不动进程）：ComfyUI 内试 `H3RelayLatentUpscale`/`MinimaxH3LatentUpscaler3D` 单段补小脸，或再补一次后排中近景机位。
 - **2026-12-28 11:55**：完成 2MP 原生首帧公平单点对照并定案，新增 `notes/2026-12-28-2MP单点对照终判.md` 与 2 张实证图（`evidence/`），T-03 补终判；远处小脸统一走锚图拉近 + 事后超分，不再测 2MP。
+- **2026-12-28 12:20**：用户指出新对话对「latent extend 做长篇」掌握为 0。查明 `h3-long-video` 技能此前只在 `~/.dsh/skills/`、未进用户级 Skill 目录也未上传本仓库，且 12-23 的 57 项补丁与 `--extend` 方向坑只在本地脚本/日志。已将 `h3-long-video`（SKILL.md + `references/extend-vs-windowing.md`）落到 `~/.workbuddy/skills/` 并同步进仓库 `skills/h3-long-video/`，`h3-fight-pipeline/SKILL.md` 资源索引加指针；新增 `notes/2026-12-28-latent-extend长篇技能沉淀.md`，TODO 已定结论补长片路线、T-02 加前置阅读要求，接力工具 `sync-assets` 纳入该 Skill。未动 GPU 环境。下一步第一步：T-01/T-02 平行环境验证 0.6.1 latent 续接；在那之前长镜头一律走 A 路线。

@@ -7,7 +7,7 @@ agent_created: true
 description: |
   把 AI 格斗视频（尤其 MiniMax H3 / tela + ComfyUI Ref2VA 管线）从「过家家、慢动作、受力错配、提示词与成片不对应、快速运动拖影」修到可交付的实战方法。
   以动作时间预算排拍、四要素动作向量、L1-L3 打击反馈、受力点↔倒地力学一致性、反拖影槽位与四道发送前机械 gate 为核心，并附出片抽帧判分卡与批处理工程 SOP。
-  触发场景：格斗视频、武打片、打戏提示词、打击感、过家家、慢动作、动作与提示词不对应、踢到腰腹却翻滚、H3 拖影双影、tela 长视频、ComfyUI H3 工作流。
+  触发场景：格斗视频、武打片、打戏提示词、打击感、过家家、慢动作、动作与提示词不对应、踢到腰腹却翻滚、H3 拖影双影、tela 长视频、长镜头、窗口化、--extend、latent 续接、ComfyUI H3 工作流。
   只做提示词与输入包约束和验收，不承诺成片效果，不替代 action-choreography / minimax-h3-action-prompt / video-error-guardrails 的基础写作与机制。
 ---
 
@@ -114,6 +114,7 @@ python $SK/desmear_gate.py <prompt>               # 反拖影禁令 + SHARPNESS 
 - `references/h3-face-melt-resolution.md` — H3 小脸融化/画面发糊专项：原生 1–2 MP 局部重渲 + 关 Turbo/LoRA + 逐帧 Lanczos 下采样工作流（与拖影区分）；§9 为端到端 F0–F7 执行 SOP
 - `scripts/hires_face_api.py` / `scripts/downscale_lanczos_api.py` — 小脸修复 F2 派生 2MP API（只改分辨率+前缀、带校验与 diff） / F4 生成 Lanczos 缩回主线 API（已按 0.49 实测接口校正）
 - `references/pipeline-sop.md` — ComfyUI H3/Tela 画布工程 SOP、批处理纪律、验收流程
+- **长视频 / 长镜头 / latent extend 请看独立 Skill `h3-long-video`**（`~/.workbuddy/skills/h3-long-video/SKILL.md` + `references/extend-vs-windowing.md`）：整镜一次窗口化 141/39/warmup:2:5、57 项补丁、`--extend` 方向与互斥、QC 边界帧差判据
 - `scripts/time_budget_gate.py` / `hit_reality_gate.py` / `impact_gate.py` / `desmear_gate.py` — 四道发送前机械 gate
 - `assets/prompt-template.txt` — 英文槽位模板（含 SHARPNESS 与 STRICT MECHANICS）
 - `assets/scorecard.md` — 出片目视判分卡（含拖影一票否决）

@@ -147,14 +147,26 @@ def cmd_todo():
 def cmd_sync_assets():
     ensure()
     pairs = []
-    src_skill = os.path.join(HOME, ".workbuddy", "skills", "h3-fight-pipeline")
-    if os.path.isdir(src_skill):
-        pairs.append((src_skill, os.path.join(REPO, "skills", "h3-fight-pipeline")))
+    for skill_name in ("h3-fight-pipeline", "h3-long-video"):
+        src_skill = os.path.join(HOME, ".workbuddy", "skills", skill_name)
+        if os.path.isdir(src_skill):
+            pairs.append((src_skill, os.path.join(REPO, "skills", skill_name)))
     src_brand = os.path.join(HOME, ".workbuddy", "assets", "brand")
     for f in ["README.md", "stamp.py", "yunzhihui_logo.png", "yunzhihui_logo_dark.png"]:
         pairs.append((os.path.join(src_brand, f), os.path.join(REPO, "brand", f)))
     for f in ["engine.py", "shots_v3.py", "run.py"]:
         pairs.append((os.path.join(WORKSPACE_YOUTUBE, f), os.path.join(REPO, "youtube", f)))
+    expanded = []
+    for src, dst in pairs:
+        if os.path.isdir(src):
+            for dp, dn, fn in os.walk(src):
+                dn[:] = [d for d in dn if d != "__pycache__"]
+                for f in fn:
+                    fp = os.path.join(dp, f)
+                    expanded.append((fp, os.path.join(dst, os.path.relpath(fp, src))))
+        else:
+            expanded.append((src, dst))
+    pairs = expanded
     n = 0
     for src, dst in pairs:
         if not os.path.isfile(src):
