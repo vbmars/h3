@@ -9,7 +9,7 @@
 - **日期**：2026-12-28 16:15
 - **上一节点做到哪**：A 路线《最后一杯》A2 底座 QC 通过（7/7、桌椅站位固定、无第 8 人无傻笑）；3s 静止对照证明 0.6.1 原生 `--latent-upscaler :6+2` 能补实远处小脸，用户指出「人都没动」，故补做追逐打闹 3s 动态对照。
 - **当前主线**：T-13 远处小脸治本——验证动态下 latent 两阶段是否仍成立、是否闪脸/串脸/拖影。
-- **禁区 / 别碰**：不回退或原地升级 `/opt/tela0522`；不再跑全幅 facefix、2MP 原生重渲、未通过目视的 facefix 交付；不挂 pika LoRA（今天全程 handtie + 无 LoRA）；**参数先查官方推荐**，**远程/终端命令一次发一段**。
+- **禁区 / 别碰**：不回退或原地升级 `/opt/tela0522`；不再跑全幅 facefix、2MP 原生重渲、未通过目视的 facefix 交付；不挂 pika LoRA（今天全程 handtie + 无 LoRA）；**参数先查官方推荐**，**远程/终端命令一次发一段**。；重跑格斗或重启 ComfyUI 前先查 `TELA_EXECUTABLE` 与插件 `.runtime/`（2026-12-28 核查：ComfyUI 进程无该环境变量且 `.runtime/` 存在，勿擅自停服，见 T-15）
 - **开工第一个动作**：读本节 → 读 `notes/2026-12-28-社区口碑提示词与A路线最后一杯重做.md` §5/§6 → 按用户指定目标动手，不擅自扩线。
 
 ## 当前主线
@@ -48,6 +48,7 @@
 - [ ] **T-10 验证接力协议**：下一次新对话开场按 `exp.py start` 流程走 + 贴 `exp.py handshake` 握手行；用户用同命令对 head/todo32/未完成数/首条四段一致即通过（验收标准见 `README.md`「怎么确认新对话真接上了」）。
 - [ ] **T-11 旧副本处理**：`research/../github_sync/workbuddy-experience/`（工作区旧 clone）只作备份，不再作为工作副本；确认无人在用后可删除或保留。
 - [x] **T-14 格斗 v11 一键复现包（2026-12-28 完成）**：把格斗 v11 的实跑资产收进 `skills/h3-fight-pipeline/assets/fight-v11/`（`RESTORE.md` + `prompt_v11.txt` + `build_v11.py` + `wf_to_api.py` + base/v11 工作流 JSON + `deploy_source_v11_bundle.sh` + **服务器实部署插件副本** `plugin_comfyui-h3-Tela/`，md5 backend `55566f19`/nodes `7c3d36fd`）。RESTORE.md 写清权重/LoRA/RefMod 清单与路径、还原步骤、验收与坑，并注明本机 `research/comfyui-h3-Tela` 是旧草稿（= `bak_20261223_g`）以包内为准。核查发现服务器重启后 ComfyUI（PID 6964）环境变量里无 `TELA_EXECUTABLE` 且插件 `.runtime/` 存在，已在 RESTORE §6 标注，重跑格斗前需按 SOP §1 恢复。
+- [ ] **T-15 恢复 ComfyUI 的 Tela 0.5.22 环境（2026-12-28 记录，待用户同意停服再做）**：新端口核查发现 ComfyUI（PID 6964，`python3 main.py --listen 0.0.0.0 --disable-pinned-memory`）环境变量里**无 `TELA_EXECUTABLE`**，且 `custom_nodes/comfyui-h3-Tela/.runtime/` 存在 → 重启后插件可能已回落到 `.runtime` 自下载版本（SOP §1 老坑）。修法：停 ComfyUI → 删 `.runtime/` → 注入 `TELA_EXECUTABLE=/opt/tela0522/bin/tela` 重启 → 用 `/proc/<pid>/environ` 确认 → 重跑格斗 v11（`skills/h3-fight-pipeline/assets/fight-v11/RESTORE.md` §3.1）验证。用户 16:27 说明先把问题记文档、暂不动服务器。
 
 ## 已定结论（不要重复讨论）
 

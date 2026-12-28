@@ -118,7 +118,7 @@ python $SK/desmear_gate.py <prompt>               # 反拖影禁令 + SHARPNESS 
 - `scripts/time_budget_gate.py` / `hit_reality_gate.py` / `impact_gate.py` / `desmear_gate.py` — 四道发送前机械 gate
 - `assets/prompt-template.txt` — 英文槽位模板（含 SHARPNESS 与 STRICT MECHANICS）
 - `assets/scorecard.md` — 出片目视判分卡（含拖影一票否决）
-- **`assets/fight-v11/` — 格斗 v11 可复现包（新会话/新机器直接还原用）**：`RESTORE.md`（还原步骤、权重/LoRA/RefMod 清单、验收与坑）+ `prompt_v11.txt` + `build_v11.py` + `wf_to_api.py` + base/v11 工作流 JSON + `deploy_source_v11_bundle.sh` + 服务器实部署插件副本 `plugin_comfyui-h3-Tela/`。要「跑出 v11」先读 RESTORE.md
+- **`assets/fight-v11/` — 格斗 v11 可复现包（新会话/新机器直接还原用）**：`RESTORE.md`（还原步骤、权重/LoRA/RefMod 清单、验收与坑）+ `prompt_v11.txt` + `build_v11.py` + `wf_to_api.py` + base/v11 工作流 JSON + `deploy_source_v11_bundle.sh` + 服务器实部署插件副本 `plugin_comfyui-h3-Tela/`。要「跑出 v11」先读 RESTORE.md。**2026-12-28 服务器核查：ComfyUI 重启后 `TELA_EXECUTABLE` 丢失且插件 `.runtime/` 存在（老坑，待 `TODO.md` T-15 修复），重跑格斗前先按 RESTORE §6 检查、勿擅自停服**
 
 ## 5. 边界与诚实原则
 
