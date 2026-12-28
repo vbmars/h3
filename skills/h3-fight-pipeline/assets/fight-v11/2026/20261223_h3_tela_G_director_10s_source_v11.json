@@ -1,0 +1,1194 @@
+{
+  "id": "h3_tela_G_director_clean_20261223",
+  "revision": 0,
+  "last_node_id": 1011,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1001,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        520
+      ],
+      "size": [
+        330,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "widgets_values": [
+        "ref_woman.jpg",
+        "image"
+      ],
+      "title": "参考图（换成你自己的）"
+    },
+    {
+      "id": 1002,
+      "type": "LoadVideo",
+      "pos": [
+        40,
+        880
+      ],
+      "size": [
+        330,
+        110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "ref_motion.mp4"
+      ],
+      "title": "参考视频（可选，拖线到 参考视频1）"
+    },
+    {
+      "id": 1003,
+      "type": "LoadAudio",
+      "pos": [
+        40,
+        1030
+      ],
+      "size": [
+        330,
+        110
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "ref_audio.wav"
+      ],
+      "title": "参考音频（可选，拖线到 参考音频1）"
+    },
+    {
+      "id": 1004,
+      "type": "DsaiH3TelaLoraLoader",
+      "pos": [
+        40,
+        1180
+      ],
+      "size": [
+        330,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DsaiH3TelaLoraLoader"
+      },
+      "inputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "minimax-h3/H3_Fight_Flow_V2.safetensors",
+        0.65
+      ],
+      "title": "LoRA 1（比如加速）"
+    },
+    {
+      "id": 1005,
+      "type": "DsaiH3TelaLoraLoader",
+      "pos": [
+        40,
+        1330
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DsaiH3TelaLoraLoader"
+      },
+      "inputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "minimax-h3/H3_Combat_V2.safetensors",
+        0.5
+      ],
+      "title": "LoRA 2（比如人物/风格）"
+    },
+    {
+      "id": 1006,
+      "type": "DsaiH3TelaSampler",
+      "pos": [
+        420,
+        120
+      ],
+      "size": [
+        580,
+        1320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DsaiH3TelaSampler"
+      },
+      "inputs": [
+        {
+          "name": "首帧",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "尾帧",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "参考图1",
+          "type": "IMAGE",
+          "link": 1,
+          "shape": 7
+        },
+        {
+          "name": "参考图2",
+          "type": "IMAGE",
+          "link": 7,
+          "shape": 7
+        },
+        {
+          "name": "参考视频1",
+          "type": "VIDEO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "参考音频1",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "link": 6,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            3
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "mp4",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "widgets_values": [
+        "多模态参考（Ref2VA）",
+        "ASSET LOCK: Subject 1 is the adult woman in the pale qipao established by Picture 1, always on screen-left facing screen-right. Subject 2 is the adult man in the dark suit established by Picture 2, always on screen-right facing screen-left. Identical recognizable faces, hairstyles, body builds and clothing in every frame, including the backward fall and the floor work.\n\n180-DEGREE AXIS LOCK: 90-degree pure side profile, knee-height low angle, 35mm documentary lens, ONE CONTINUOUS LONG TAKE with a SMOOTH SLOW LATERAL TRACKING DOLLY gliding sideways along the 180-degree axis as the fighters exchange ground, keeping both full bodies head-to-toe in frame with generous headroom. Never orbit across the axis, never tilt, never zoom, never cut, no handheld shake, no whip pan; the dolly eases to a complete stop for the final breathing tableau. Empty indoor wooden-floor training hall, high side windows with natural daylight, bare polished planks with visible seams and faint reflections, only the two fighters in frame. NO BYSTANDERS, NO SPECTATORS, NO CROWD, NO BACKGROUND FIGURES, NO TEXT, NO WATERMARKS.\n\nFULL REAL-TIME SPEED: no slow motion, no freeze frame, no wire work, no floating. Both start fighting on frame 0 at 1.8m in a committed fighting guard, torso angled 35-45 degrees, chin tucked, both fists up protecting the jaw, moving on boxing shuffle footwork (lead foot 15-20cm, rear foot following a short step, feet never crossing, never dancing).\n\nSHARPNESS: crisp fast-moving limbs, hair and cloth on every frame; no temporal smear; no trailing ghosts; no double edges; every fast arm, kicking leg and skirt hem keeps one hard clean silhouette at 24 fps.\n\nIMPACT RULES (MANDATORY ON EVERY CONTACT, graded Lv1 to Lv2 escalation): every strike has a visible contact point on a specific body part; every hit drives the struck body BACKWARD along the 180-degree axis — visible body deformation at the point of impact (head snapped back, ribcage compressed and driven backward, spine arching backward, shoulders thrown behind the hips, arms flung upward, knee buckling, hip jolted back), immediate loss of balance, and backward displacement of at least one full step along the axis; every contact produces a matching floor reaction on the wood planks (long shoe skid marks, dust squeezed out of the floorboard seams spraying outward in the force direction, wood planks trembling, fine grit and lint flying, dust settling half a beat late). A blocked strike still transmits force: the blocking shin is driven back into the blocker's own leg, his knee buckles, his hip jolts backward, his weight pitches backward off balance and his planted shoe scrapes back 40 cm. DIRECTION RULE: the fighter who is hit NEVER bows forward over the strike, NEVER folds at the waist, NEVER leans his head toward the floor; his head and shoulders always snap AWAY from the attacker (toward screen-right for the man, toward screen-left for the woman). Never leave a kick hanging in the air, never show contact without reaction, never let a strike fill more than a fraction of a second, never reset upright between exchanges.\n\nLEG-DOMINANT CHOREOGRAPHY: kicks carry the fight — a low shin kick, a high right roundhouse side kick and a low sweeping kick to the supporting heel, each with visible hip rotation, a planted support foot, a clear striking surface (shin, instep or heel), exact target height and a visible contact point. STRICT MECHANICS (REAL HUMAN WEIGHT, NO ACROBATICS): nobody in this clip performs a somersault, flip, roll, cartwheel or head-down tumble; a head never touches the planks and hands never plant to flip. Any mid-level or high kick to chest, ribs, abdomen or head NEVER puts the man on the floor — it snaps his upper body backward, buckles his knees and drives him one full step backward with both shoes still scraping the planks. He only goes down in the beat marked LOWER BASE STRUCK, when her low sweeping kick takes his supporting right heel and ankle out sideways: his swept foot leaves the planks, his hips drop straight down and backward, he sits down hard on his buttocks, then his back slams flat onto the wood — a plain backward knockdown, never a somersault. He stays down on the planks for the rest of the clip — he never gets back on his feet and there is no second exchange.\n\nCOUNTER-ATTACK BY THE MAN: Subject 2 is not a passive target. He answers in the double-palm shove beat with a committed double-palm shove into her shoulders and upper chest that throws her backward one full step. Subject 1 keeps the initiative, but his shove visibly disrupts her and she uses its backward push to load the sweeping kick.\n\nPACING: five sequential beats, each inside its own time window sized to the real physical cost of the action in it; ONE action per beat; each beat flows straight out of the previous exchange's off-balance state.\n\n[0.0–1.4s] LOW KICK vs KNEE BLOCK: Subject 1 (left) pushes off her rear foot with one sharp boxing shuffle step and snaps a hard low kick: her support foot pivots on the planks, her hip rotates over, and her right shin swings from outside to inside BELOW his knee line into the outside of Subject 2's lead shin and knee. He lifts his leading knee and meets it with a shin block — shin-on-shin contact, a dense dull bone crack, his blocking shin driven back into his own calf, his knee buckles inward, his hip jolts backward, his weight pitches backward off balance and his planted shoe scrapes 40 cm backward along the seam, squeezing a narrow jet of dust out of the floorboard seams; the planks tremble and the dust settles half a beat late. She lands her kicking foot and keeps pressing forward.\n\n[1.4–2.6s] HIGH RIGHT ROUNDHOUSE SIDE KICK TO CHEST: she pivots on her support foot and fires one HIGH RIGHT ROUNDHOUSE SIDE KICK that lands squarely on his chest, her heel leading, her leg fully extended, her hip rotating all the way through the target; the impact drives his chest backward, his ribcage compresses, his spine arches backward, his head snaps back, both arms fly up and his guard bursts open; he is knocked backward off balance, his heels skid one full step backward through the seam dust, carving a long scuff, and a thin line of dust rises; his weight hangs over his rear heel, both shoes still scraping the planks.\n\n[2.6–3.8s] COUNTER-ATTACK BY THE MAN, DOUBLE-PALM SHOVE: catching her as her kicking leg comes down, Subject 2 plants both feet and thrusts both palms hard forward into her shoulders and upper chest; her shoulder blades jerk backward, her chest compresses backward, her spine arches back, her head snaps back and her arms fly up; she is shoved backward off balance and her rear shoe skids one full step backward with a sharp wooden scrape and a thin line of dust. She rides the backward shove, drops her hips low, plants her rear foot and loads the low sweep.\n\n[3.8–6.6s] LOWER BASE STRUCK, BACKWARD KNOCKDOWN: still pressing forward, Subject 1 plants her left foot and whips her right instep sideways in a low sweeping kick into the outside of his supporting right heel and ankle; his right heel is kicked out sideways, his ankle twists outward, his swept foot leaves the planks and shoots up, and his base vanishes; his hips drop straight down and backward, he sits down hard on his buttocks, then his back slams flat onto the wooden planks, his legs kicking up, his head bouncing once off the floor; the planks shudder and a wide ring of dust bursts outward from the seams and hangs late in the air. He lies flat and stunned, chest heaving, rolls his weight onto his left side and braces one palm on the planks to push his chest up, head hanging, and cannot get his feet under him.\n\n[6.6–10.1s] AFTERMATH — FIGHT PAUSES, BOTH FIGHTERS BREATHE: all attacks stop completely. Subject 2 stays down on the planks where he fell, rolled onto his left side, one palm braced on the wood, chest heaving, head hanging, his other arm slack across his ribs, still too spent to stand; he does not get back up — no attack, no guard, no new exchange from him. Subject 1 takes one step back out of range and plants both feet in a wide balanced stance at arm's length, drops her hands from her cheekbones to a low guard, shoulders sagging as she breathes hard through her open mouth, chest rising and falling in deep visible heaves, eyes locked on him with no further attack. The dolly eases to a complete stop and holds the wide two-shot: only their heavy breathing and the last seam dust drifting down through the window light move. The exchange has come to a clear end — no further attack, no one stands back up, no reset, no frozen pose, no background people, no camera switch to any onlookers.\n\noverall_soundscape: sharp shuffle footfalls on wood, crisp cloth snaps, deep air whooshes of fast leg swings, dense dull shin-on-shin low-kick crack, a heavy thudding impact of the high side kick on the chest, a hard double-palm shove impact, long gritty shoe skids, a sharp low-sweep air whoosh and the hard bone-level knock of a heel taken out, a heavy wooden floor slam as his back hits the planks, palm and grit scraping on planks, a second soft body-on-wood slump as he settles onto his side, floorboard tremor and pressurized dust hiss from the seams, short clipped effort grunts and one punched-out grunt, ragged breathing throughout that swells into two long heavy audible panting exhales in the final 1.2 seconds with no further impact sounds. Every impact sound lands exactly at visible contact; no false impact on missed limbs. No music, no dialogue, no crowd noise.\nnon_diegetic_music: None.",
+        768,
+        1376,
+        10.125,
+        10,
+        "标准 euler",
+        1.0,
+        "自动（按空闲显存算）",
+        0,
+        "生成声音",
+        "minimax_h3_handtie_v2Sing_hybrid_anatomy_turbo_int8_minmaxxed.safetensors",
+        "minimax-h3/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "minimax-h3/minimax_h3_video_vae_fp16.safetensors",
+        "minimax-h3/minimax_h3_audio_vae_fp32.safetensors",
+        "不挂 LoRA",
+        1.0,
+        "分支 branch（推荐）",
+        "不挂 LoRA",
+        1.0,
+        "分支 branch（推荐）",
+        "不挂 LoRA",
+        1.0,
+        "分支 branch（推荐）",
+        "不挂 LoRA",
+        1.0,
+        "分支 branch（推荐）",
+        1,
+        39,
+        "自动",
+        "本窗坐标 local",
+        42,
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "融合 fold（INT8/BF16 基底）",
+        0,
+        "标准（静态图，推荐）",
+        "不剪（默认）",
+        0.5,
+        "/root/ComfyUI/models/vae/minimax-h3/minimax_h3_video_vae_int8_convrot.safetensors",
+        "12/3",
+        "woman_qipao_1mp,man_suit_1mp",
+        "",
+        "头部锁定（往后续写）:head",
+        0,
+        "关闭",
+        "关闭",
+        141,
+        "warmup:2:5"
+      ],
+      "title": "dsai H3 Tela 采样器 🐒"
+    },
+    {
+      "id": 1007,
+      "type": "CreateVideo",
+      "pos": [
+        1060,
+        120
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        24.0
+      ],
+      "title": "拼成 24fps 视频"
+    },
+    {
+      "id": 1008,
+      "type": "SaveVideo",
+      "pos": [
+        1420,
+        120
+      ],
+      "size": [
+        400,
+        320
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "video/h3_tela_source_v11_10s",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "title": "保存成片"
+    },
+    {
+      "id": 1009,
+      "type": "Note",
+      "pos": [
+        40,
+        120
+      ],
+      "size": [
+        330,
+        370
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "20261223 10.125s(243帧) 源片完整动作 v11 · v10 实测修正版：受力向后 + 真实向后坐倒；去掉单腿高扫回环\n\n· v10 实测（14:34 出片）：前 4 拍一次过——低踢被挡、高扫踢胸后仰、双掌推、3.5s 被低扫踢掉脚跟→向后坐倒→背砸地\n  全部成立、无空翻；但 5.0s 后模型起身并把第 5 拍单腿高扫回放成第二轮「踢-推-再倒」→ v11 砍掉该动作\n· v11 改动：第 5 拍改为 AFTERMATH 纯收势（他留在地板单掌撑、起不来；女方退一步低护架喘气；dolly 缓停定格）\n· 四闸全过：hit_reality / impact / desmear / time_budget（窗 1.4/1.2/1.2/2.8/3.5s）\n· 768x1376 / 243帧=17*14+5 / euler 10 / 生成声音 / 首帧断链"
+      ],
+      "title": "先看这里"
+    },
+    {
+      "id": 1010,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        700
+      ],
+      "size": [
+        330,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "ref_man.jpg"
+      ]
+    },
+    {
+      "id": 1011,
+      "type": "DsaiH3TelaLoraLoader",
+      "pos": [
+        40,
+        1480
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DsaiH3TelaLoraLoader"
+      },
+      "widgets_values": [
+        "minimax-h3/Motion_Repair_V2.safetensors",
+        0.25
+      ]
+    },
+    {
+      "id": 1013,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        1180
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node nameForSire": "LoadImage"
+      },
+      "widgets_values": [
+        "g_frame0_768x1376.png",
+        "image"
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      1001,
+      0,
+      1006,
+      2,
+      "IMAGE"
+    ],
+    [
+      2,
+      1006,
+      0,
+      1007,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      1006,
+      1,
+      1007,
+      1,
+      "AUDIO"
+    ],
+    [
+      4,
+      1007,
+      0,
+      1008,
+      0,
+      "VIDEO"
+    ],
+    [
+      5,
+      1004,
+      0,
+      1005,
+      0,
+      "LORA_STACK"
+    ],
+    [
+      6,
+      1011,
+      0,
+      1006,
+      6,
+      "LORA_STACK"
+    ],
+    [
+      7,
+      1010,
+      0,
+      1006,
+      3,
+      "IMAGE"
+    ],
+    [
+      8,
+      1005,
+      0,
+      1011,
+      0,
+      "LORA_STACK"
+    ]
+  ],
+  "floatingLinks": [],
+  "groups": [],
+  "definitions": {},
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.8,
+      "offset": [
+        60,
+        120
+      ]
+    }
+  },
+  "version": 0.4,
+  "nodes_by_id": {
+    "1001": {
+      "id": 1001,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        520
+      ],
+      "size": [
+        330,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "widgets_values": [
+        "ref_woman.jpg",
+        "image"
+      ],
+      "title": "参考图（换成你自己的）"
+    },
+    "1002": {
+      "id": 1002,
+      "type": "LoadVideo",
+      "pos": [
+        40,
+        880
+      ],
+      "size": [
+        330,
+        110
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadVideo"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "ref_motion.mp4"
+      ],
+      "title": "参考视频（可选，拖线到 参考视频1）"
+    },
+    "1003": {
+      "id": 1003,
+      "type": "LoadAudio",
+      "pos": [
+        40,
+        1030
+      ],
+      "size": [
+        330,
+        110
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "ref_audio.wav"
+      ],
+      "title": "参考音频（可选，拖线到 参考音频1）"
+    },
+    "1004": {
+      "id": 1004,
+      "type": "DsaiH3TelaLoraLoader",
+      "pos": [
+        40,
+        1180
+      ],
+      "size": [
+        330,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DsaiH3TelaLoraLoader"
+      },
+      "inputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "links": [
+            5
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "minimax-h3/H3_Fight_Flow_V2.safetensors",
+        0.65
+      ],
+      "title": "LoRA 1（比如加速）"
+    },
+    "1005": {
+      "id": 1005,
+      "type": "DsaiH3TelaLoraLoader",
+      "pos": [
+        40,
+        1330
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DsaiH3TelaLoraLoader"
+      },
+      "inputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "links": [
+            8
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "minimax-h3/H3_Combat_V2.safetensors",
+        0.5
+      ],
+      "title": "LoRA 2（比如人物/风格）"
+    },
+    "1006": {
+      "id": 1006,
+      "type": "DsaiH3TelaSampler",
+      "pos": [
+        420,
+        120
+      ],
+      "size": [
+        580,
+        1320
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "DsaiH3TelaSampler"
+      },
+      "inputs": [
+        {
+          "name": "首帧",
+          "type": "IMAGE",
+          "link": 9,
+          "shape": 7
+        },
+        {
+          "name": "尾帧",
+          "type": "IMAGE",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "参考图1",
+          "type": "IMAGE",
+          "link": 1,
+          "shape": 7
+        },
+        {
+          "name": "参考图2",
+          "type": "IMAGE",
+          "link": 7,
+          "shape": 7
+        },
+        {
+          "name": "参考视频1",
+          "type": "VIDEO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "参考音频1",
+          "type": "AUDIO",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "link": 6,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": [
+            2
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            3
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "mp4",
+          "type": "STRING",
+          "links": [],
+          "slot_index": 2
+        }
+      ],
+      "widgets_values": [
+        "多模态参考（Ref2VA）",
+        "integrated_multimodal_description:\nUse Picture 1 and Picture 2 as the exclusive identity reference for the generated characters. Male = Picture 2, Female = Picture 1.\nASSET LOCK: The woman from Picture 1 and the man from Picture 2 keep their exact facial identity, hairstyle, body proportions and clothing in every frame, every angle.\nSCREEN DIRECTION LOCK (180-degree axis, critical): The woman is ALWAYS on screen-left facing screen-right; the man is ALWAYS on screen-right facing screen-left. This left/right arrangement NEVER flips. Every punch and kick travels along this same axis, and every knocked-back displacement moves strictly away from the striker along the same line.\nSCENE & STYLE: Realistic kung fu fight on dry concrete ground, clean background, overcast natural daylight, 35mm documentary lens, matte low-contrast grade. ONE CONTINUOUS LONG TAKE, NO CUTS, NO CROSS-DISSOLVES. Full real-time speed throughout. Both fighters fight with total life-or-death commitment: full body weight behind every strike, no hesitation, no probing, no feints, no paused reset. Every punch either lands with a full visible reaction or is answered by an explicitly shown full-body dodge in the same beat.\nIMPACT RULES (level 1-4 reaction on every hit): contact point visible, body deformation at the hit (head snapping, torso twisting, knee buckling), loss of balance, backward displacement of at least one full step, and a ground reaction (wide dust burst, shoe skid marks, grit spray, settling late). Never show a punch hanging in the air with no dodge and no contact. Never let one strike fill more than a fraction of a second. Every punch and kick uses full limb extension, wide weight shifts and large readable arcs.\nSOUND (no music): heavy dull thuds of knuckles on bone and jaw, sharp cloth snaps, gritty shoe skids on concrete, dust hiss, ragged breathing, one low grunt on the heaviest hit. No music, no dialogue, no on-screen text.\n\n[Beat 1] Continuous camera, no cut, woman left facing right, man right facing left. They burst forward at the same instant. The man's full-commitment straight punch drives at the woman's head; she drops her weight deep into a wide side slip, whole torso angled far off the centre line, the punch passing inches past her cheek, and instantly counters with a sharp jab into his ribs. His torso folds sideways, he staggers one full step back, dust bursts outward under his sliding shoe.\n|| [Beat 2] Continuous camera, no cut, same 180-degree axis, woman left, man right. Seizing his off-balance moment, she drives a heavy right cross with full hip and shoulder rotation, knuckles squarely into his jaw — the single heaviest hit, with a brief 0.2s micro-slowdown at contact, then real-time. His head snaps sideways, his torso twists sharply, his feet slide back half a meter, and a wide ring of dust bursts outward under his shoes, settling half a beat late. Off balance he throws a wild hook; she ducks low under it.\n|| [Beat 3] Continuous camera, no cut, same axis, woman left, man right. Rising from the duck she drives a high roundhouse kick into his chest, his upper body recoiling backward, heels scraping the concrete. He absorbs it, plants his foot and lunges back in with a full-power overhand punch; she leans far back with her whole upper body, the fist grazing past her face.\n|| [Beat 4] Continuous camera, no cut, same axis, woman left, man right. She plants her heel to pivot into a sweeping low kick into his supporting thigh. His leg buckles, he drops onto one knee, and a spray of grit shoots out from under his sliding palm. He pushes off the ground immediately and shoves up, driving a short hook toward her ribs as he recovers.\n|| [Beat 5] Continuous camera, no cut, same axis, woman left, man right. She blocks the hook hard on her forearm, her whole arm driven back half a step by the force, and immediately answers with a swinging hook into his ribs. His torso bends forward, he stumbles back one step, dragging a fresh dust trail. He replies with a fast combination of straight punches; she slips and parries each one with tight, economical footwork.\n|| [Beat 6] Continuous camera, no cut, same axis, woman left, man right. She closes the distance and drives a crushing elbow into his guard, forcing his arms wide, then answers his counter with a sharp knee strike to the midsection. He folds forward, gasping, and scrapes both shoes back to regain range, leaving long scuff marks in the concrete and a broad dust cloud rising late behind him.\n|| [Beat 7] Continuous camera, no cut, same axis, woman left, man right. She closes in and drives a decisive spinning back kick into his midsection with full leg extension. His body folds forward, he is driven two full steps backward, one hand clutching his stomach, his heels carving long scuff marks in the concrete and a broad dust cloud rising late behind him. She lands and holds a wide ready stance facing him, chest heaving, muscles taut, dust hanging in the air — the exchange is paused, ready to resume.",
+        640,
+        1152,
+        30.67,
+        10,
+        "标准 euler",
+        1.0,
+        "自动（按空闲显存算）",
+        0,
+        "生成声音",
+        "minimax_h3_handtie_v2Sing_hybrid_anatomy_turbo_int8_minmaxxed.safetensors",
+        "minimax-h3/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "minimax-h3/minimax_h3_video_vae_fp16.safetensors",
+        "minimax-h3/minimax_h3_audio_vae_fp32.safetensors",
+        "不挂 LoRA",
+        1.0,
+        "分支 branch（推荐）",
+        "不挂 LoRA",
+        1.0,
+        "分支 branch（推荐）",
+        "不挂 LoRA",
+        1.0,
+        "分支 branch（推荐）",
+        "不挂 LoRA",
+        1.0,
+        "分支 branch（推荐）",
+        1,
+        39,
+        "自动",
+        "本窗坐标 local",
+        42,
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "融合 fold（INT8/BF16 基底）",
+        0,
+        "标准（静态图，推荐）",
+        "不剪（默认）",
+        0.5,
+        "/root/ComfyUI/models/vae/minimax-h3/minimax_h3_video_vae_int8_convrot.safetensors",
+        "12/3",
+        "woman_qipao_1mp,man_suit_1mp",
+        "",
+        "头部锁定（往后续写）:head",
+        0,
+        "关闭",
+        "关闭",
+        141,
+        "warmup:2:5"
+      ],
+      "title": "dsai H3 Tela 采样器 🐒"
+    },
+    "1007": {
+      "id": 1007,
+      "type": "CreateVideo",
+      "pos": [
+        1060,
+        120
+      ],
+      "size": [
+        320,
+        160
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 2
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        24.0
+      ],
+      "title": "拼成 24fps 视频"
+    },
+    "1008": {
+      "id": 1008,
+      "type": "SaveVideo",
+      "pos": [
+        1420,
+        120
+      ],
+      "size": [
+        400,
+        320
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "links": [],
+          "slot_index": 0
+        }
+      ],
+      "widgets_values": [
+        "video/h3_tela_30s",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "title": "保存成片"
+    },
+    "1009": {
+      "id": 1009,
+      "type": "Note",
+      "pos": [
+        40,
+        120
+      ],
+      "size": [
+        330,
+        370
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "20261223 G 版 30 秒整镜窗口化（h3-long-video skill 路线，不分段拼接）\n\n· 640×1152 / 30.67s（736 帧=17×43+5）/ euler 10 步 / CFG 1.0 / 种子 42\n· 窗口帧数 141 / 重叠 39 / warmup:2:5 / 本窗坐标 local；7 个窗口用 || 分拍\n· 干净首帧锚点（G 版 frame0 缩至 640×1152）锁 frame 0；参考图×2 + refmod×2 锁身份\n· handtie 基底 + 3 格斗 LoRA fold（0.65/0.5/0.25）；编码 fp16、解码 int8_convrot\n· 调度偏移 12/3；加速=兼容优先（dense）；TELA_EXECUTABLE=/opt/tela0522/bin/tela\n· G 版底部三项 + 窗口化两项（窗口帧数覆盖=141、窗口混合参数=warmup:2:5）必须保留"
+      ],
+      "title": "先看这里"
+    },
+    "1010": {
+      "id": 1010,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        700
+      ],
+      "size": [
+        330,
+        314
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            7
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [],
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "ref_man.jpg"
+      ]
+    },
+    "1011": {
+      "id": 1011,
+      "type": "DsaiH3TelaLoraLoader",
+      "pos": [
+        40,
+        1480
+      ],
+      "size": [
+        330,
+        130
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LoRA栈",
+          "type": "LORA_STACK",
+          "links": [
+            6
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "DsaiH3TelaLoraLoader"
+      },
+      "widgets_values": [
+        "minimax-h3/Motion_Repair_V2.safetensors",
+        0.25
+      ]
+    },
+    "1013": {
+      "id": 1013,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        1180
+      ],
+      "size": [
+        260,
+        110
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "slot_index": 1
+        }
+      ],
+      "properties": {
+        "Node nameForSire": "LoadImage"
+      },
+      "widgets_values": [
+        "g_frame0_640x1152.png",
+        "image"
+      ]
+    }
+  }
+}

@@ -26,7 +26,7 @@ python ~/.workbuddy/skills/experience-relay/scripts/exp.py start
 | [`TODO.md`](TODO.md) | **活文档**：当前主线、进行中、P0–P2 待办队列（`T-xx`）、已定结论、环境入口、交接记录。接手先读它，收尾先改它 |
 | [`notes/`](notes/) | 经验总结：`2026-12-26-H3三定法.md`（三定法：定脸 / 定影 / 定势 + 视频传播与双语字幕工艺 + 踩坑清单）；`2026-12-27-经验接力协议.md`（接力协议 + Tela 0.6.1 / 视频放大模型评估交接） |
 | [`relay/exp.py`](relay/exp.py) | 接力工具单入口：`start` / `todo` / `sync-assets` / `push` / `pull`（脱敏扫描、rebase 防覆盖、push 后校验） |
-| [`skills/h3-fight-pipeline/`](skills/h3-fight-pipeline/) | H3 格斗/动作视频生产 Skill：`SKILL.md` + 5 篇 `references/`（去拖影、小脸、力学与向量、SOP、时间预算）+ 6 个 `scripts/` 闸门/派生脚本 + `assets/`（提示词模板、判分卡） |
+| [`skills/h3-fight-pipeline/`](skills/h3-fight-pipeline/) | H3 格斗/动作视频生产 Skill：`SKILL.md` + 5 篇 `references/`（去拖影、小脸、力学与向量、SOP、时间预算）+ 6 个 `scripts/` 闸门/派生脚本 + `assets/`（提示词模板、判分卡）+ **`assets/fight-v11/` 格斗 v11 复现包**（`RESTORE.md`、v11 提示词/构建脚本/base 与 v11 工作流 JSON/部署包/服务器实部署插件副本） |
 | [`brand/`](brand/) | 「云智慧」品牌徽记默认佩戴规范：`README.md`、`stamp.py`、`yunzhihui_logo.png`（透明底 810×492）、`yunzhihui_logo_dark.png` |
 | [`youtube/`](youtube/) | 技术分享视频渲染引擎：`engine.py`（底图/卡片/多图 spotlight/edge-tts 词级时间戳/硬字幕合成）、`shots_v3.py`（13 镜文案与旁白）、`run.py`（入口） |
 | [`logs/`](logs/) | 工作日志：`2026-12-26.md` 等（已脱敏：GPU 服务器地址替换为 `<GPU_HOST>`，端口替换为 `<GPU_PORT>`） |
@@ -39,6 +39,7 @@ git clone git@github.com:vbmars/h3.git workbuddy-experience
 
 - 续做 / 看待办 → `TODO.md`
 - 写格斗提示词 / 过闸门 → 读 `skills/h3-fight-pipeline/SKILL.md`
+- 直接把格斗 v11 跑起来（新会话/新机器还原） → 读 `skills/h3-fight-pipeline/assets/fight-v11/RESTORE.md`（权重/LoRA/RefMod 清单、插件副本、构建与提交命令）
 - 给任意视频加「云智慧」角标 → 看 `brand/README.md`，用 `brand/stamp.py` 的 `stamp(im, x, y, h, name, title, title_en)`
 - 复刻双语字幕 + 神经 TTS + 逐图高亮 → 看 `youtube/engine.py`（`base_canvas` / `draw_spot` / `_tts_one` / `render_all`）
 
