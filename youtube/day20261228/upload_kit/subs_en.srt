@@ -1,0 +1,392 @@
+1
+00:00:00,100 --> 00:00:03,720
+This is a full-day technical post-mortem. Same model,
+
+2
+00:00:03,720 --> 00:00:06,930
+same checkpoint — and three traps in a row. First:
+
+3
+00:00:06,930 --> 00:00:10,500
+seven people in one frame, and faces and seats start swapping.
+
+4
+00:00:10,500 --> 00:00:14,170
+Second: pull back, and the distant small faces turn to mush.
+
+5
+00:00:14,170 --> 00:00:17,680
+Third, and most humbling: we pushed to 4K, scaled back,
+
+6
+00:00:17,680 --> 00:00:19,610
+and it was less sharp than 2K.
+
+7
+00:00:19,610 --> 00:00:25,540
+What is valuable today is not the final recipe — it is the overturned diagnoses and two hard rules.
+
+8
+00:00:26,090 --> 00:00:28,470
+First, pin the baseline.
+
+9
+00:00:28,470 --> 00:00:32,120
+One checkpoint all day: handtie. No pika LoRA; a single sampler node,
+
+10
+00:00:32,120 --> 00:00:36,740
+no ControlNet or extra reference nodes. On a 32 GB card,
+
+11
+00:00:36,740 --> 00:00:40,810
+0.5.22 and a later parallel 0.6.1 install coexisted — no in-place upgrade. The target is strict:
+
+12
+00:00:40,810 --> 00:00:42,370
+seven people,
+
+13
+00:00:42,370 --> 00:00:46,810
+with count, seats, room, furniture,
+
+14
+00:00:46,810 --> 00:00:48,920
+wardrobe and expressions locked throughout.
+
+15
+00:00:49,020 --> 00:00:50,650
+Trap one: identity swaps.
+
+16
+00:00:50,650 --> 00:00:54,260
+We first blamed seven competing RefMods. Three single-variable runs, A,
+
+17
+00:00:54,260 --> 00:00:59,340
+B2 and B, proved us wrong. The real cause was prompt semantic collapse:
+
+18
+00:00:59,340 --> 00:01:02,280
+characters three through seven were lumped into 'friends and family', so of course faces swapped. Second,
+
+19
+00:01:02,280 --> 00:01:04,240
+the group photo was never actually fed into the video.
+
+20
+00:01:04,240 --> 00:01:08,220
+A true first-frame anchor plus a per-person seat table is the main fix;
+
+21
+00:01:08,220 --> 00:01:12,470
+RefMod is just redundancy.
+
+22
+00:01:12,470 --> 00:01:14,940
+All three runs passed a 7/7 identity gate.
+
+23
+00:01:14,980 --> 00:01:18,990
+Three steps. First, generate one clean group photo that pins count,
+
+24
+00:01:18,990 --> 00:01:23,100
+seats and room. Second,
+
+25
+00:01:23,100 --> 00:01:27,370
+write a left-to-right seat table with each person's hair, outfit and fixed spot,
+
+26
+00:01:27,370 --> 00:01:31,310
+repeated verbatim in every beat. Third, add a positive count gate — EXACTLY SEVEN PEOPLE,
+
+27
+00:01:31,310 --> 00:01:33,220
+NO EIGHTH PERSON — because the sampler has no negative prompt port.
+
+28
+00:01:33,220 --> 00:01:37,280
+This is the 24-frame overview of the A2 base: 7/7 all the way.
+
+29
+00:01:37,380 --> 00:01:41,490
+Trap two: chairs flying away and tables appearing out of nowhere.
+
+30
+00:01:41,490 --> 00:01:45,480
+The user asked whether it was a technical deviation or a prompt problem. It was the wrong pipeline.
+
+31
+00:01:45,480 --> 00:01:51,910
+The old clip used five independent segments tied together by two still images, with latent state completely broken between them;
+
+32
+00:01:51,910 --> 00:01:56,100
+the tail was pulled toward the next anchor,
+
+33
+00:01:56,100 --> 00:01:59,240
+so the model invented a long table. Seam delta was ten to thirteen times normal.
+
+34
+00:01:59,240 --> 00:02:03,470
+Route A — one render with internal windowing — brought seams down below 1.5× and
+
+35
+00:02:03,470 --> 00:02:05,120
+kept furniture static.
+
+36
+00:02:05,220 --> 00:02:07,320
+But route A v1 did not pass either.
+
+37
+00:02:07,320 --> 00:02:11,200
+I locked count, props and expressions, but forgot camera and framing.
+
+38
+00:02:11,200 --> 00:02:15,060
+Furniture held steady, yet around ten seconds characters two and four vanished,
+
+39
+00:02:15,060 --> 00:02:20,390
+leaving five people; later character two drifted back beside the bride,
+
+40
+00:02:20,390 --> 00:02:23,240
+and the camera crept in and back out. Rejected — not shipped.
+
+41
+00:02:23,340 --> 00:02:27,380
+Community-praised practice gave four locks: camera, consistency, props,
+
+42
+00:02:27,380 --> 00:02:32,180
+behaviour — repeated verbatim in every beat, never improvised.
+
+43
+00:02:32,180 --> 00:02:36,830
+And the easiest thing to miss: the silly grins were not in the video prompt.
+
+44
+00:02:36,830 --> 00:02:40,190
+The old anchor images themselves were generated with 'laughing and waving', and the tail anchor pulled them right back.
+
+45
+00:02:40,190 --> 00:02:42,210
+Regenerating clean
+
+46
+00:02:42,210 --> 00:02:46,420
+anchors plus a banned-word list finally made A2 pass.
+
+47
+00:02:46,520 --> 00:02:49,960
+Next came the longest track: distant small faces.
+
+48
+00:02:49,960 --> 00:02:54,240
+We tried low-denoise facefix, a narrow rear-row mask strip,
+
+49
+00:02:54,240 --> 00:02:59,340
+the full official recipe with 0.65 denoise, feather 12, spark and RefMod, SeedVR2 post upscaling,
+
+50
+00:02:59,340 --> 00:03:03,700
+and native 2MP re-render. Either nothing visibly changed,
+
+51
+00:03:03,700 --> 00:03:10,100
+or faces were hallucinated into grins, or a full-frame rerender ran 23 minutes without finishing.
+
+52
+00:03:10,100 --> 00:03:13,210
+The user's verdict: stop it all.
+
+53
+00:03:13,300 --> 00:03:16,910
+The fault was not the model — it was me. First,
+
+54
+00:03:16,910 --> 00:03:19,870
+I invented a 0.45 facefix denoise when the official recommendation is 0.55 to 0.75;
+
+55
+00:03:19,870 --> 00:03:24,680
+below the range, of course it barely changed anything.
+
+56
+00:03:24,680 --> 00:03:28,020
+My first 0.6.1 run also omitted --prompt and failed outright. From now on,
+
+57
+00:03:28,020 --> 00:03:31,810
+check official recommended values before running anything.
+
+58
+00:03:31,810 --> 00:03:36,030
+Second, stop dribbling out one remote check at a time — batch them into one script.
+
+59
+00:03:37,950 --> 00:03:41,340
+Both are now hard rules in long-term memory and on GitHub.
+
+60
+00:03:41,430 --> 00:03:43,850
+The turnaround came from actually reading the docs.
+
+61
+00:03:43,850 --> 00:03:47,640
+The latest release, 0.6.1,
+
+62
+00:03:47,640 --> 00:03:52,240
+adds no face-specific feature, but 0.5.24 introduced a native two-stage latent upscaler that 0.5.22 lacks.
+
+63
+00:03:52,240 --> 00:03:54,660
+So we installed 0.6.1 in parallel,
+
+64
+00:03:54,660 --> 00:03:59,030
+leaving the original environment untouched,
+
+65
+00:03:59,030 --> 00:04:02,100
+and followed official section 10b strictly: 6+2 split requires 8 steps,
+
+66
+00:04:02,100 --> 00:04:05,810
+spark on with zero warmup, --prompt via @file,
+
+67
+00:04:05,810 --> 00:04:08,140
+and no windowing. Dry-run first, then render.
+
+68
+00:04:08,240 --> 00:04:13,090
+The first three-second test did sharpen small faces, up 87% in Laplacian. But the user saw through it:
+
+69
+00:04:13,090 --> 00:04:16,630
+nobody moved, frame delta was just 0.42 — essentially high-resolution still refinement.
+
+70
+00:04:16,630 --> 00:04:19,080
+So we reran the chase segment with real motion — twenty times the delta,
+
+71
+00:04:19,080 --> 00:04:24,050
+no smear or flicker. Then the user pointed out:
+
+72
+00:04:24,050 --> 00:04:27,790
+that is a waist-up shot, the faces are not extremely small.
+
+73
+00:04:27,790 --> 00:04:29,550
+Both challenges were valid.
+
+74
+00:04:29,550 --> 00:04:35,410
+So we changed the prompt: one continuous physical dolly-out, so faces shrink from large to tiny inside the same shot.
+
+75
+00:04:35,950 --> 00:04:40,530
+Here is the third test: one continuous physical dolly-out,
+
+76
+00:04:40,530 --> 00:04:42,810
+starting on a bride-and-groom medium two-shot and pulling back in three seconds to a wide shot of all seven.
+
+77
+00:04:42,810 --> 00:04:46,780
+YuNet measured face heights shrinking from 54–123 px down to 24–39 px,
+
+78
+00:04:46,780 --> 00:04:51,540
+with a first-to-last frame delta of 57 — real motion.
+
+79
+00:04:51,540 --> 00:04:55,900
+The two-stage latent path stays stable: identity, seats and furniture hold,
+
+80
+00:04:55,900 --> 00:04:57,960
+and face-band sharpness doubles.
+
+81
+00:04:57,960 --> 00:05:01,850
+But honestly, a 24-pixel face only looks slightly crisper;
+
+82
+00:05:01,850 --> 00:05:04,030
+it does not recover large-face features.
+
+83
+00:05:04,120 --> 00:05:06,790
+Finally we pushed the resolution ceiling.
+
+84
+00:05:06,790 --> 00:05:10,580
+On the same three seconds, 2K took 79 seconds and 23.76 GB,
+
+85
+00:05:10,580 --> 00:05:15,850
+scoring 252 in small-face sharpness. 4K did render, but ate 30.62 GB with only about 1.4 GB left,
+
+86
+00:05:15,850 --> 00:05:22,010
+took four minutes, and after downscaling scored just 188. Simple reason:
+
+87
+00:05:22,010 --> 00:05:26,390
+stage two has only two steps, a 4× latent redraw is smoother,
+
+88
+00:05:26,390 --> 00:05:29,420
+and the small face never gained source information.
+
+89
+00:05:29,420 --> 00:05:33,600
+So the hardware ceiling is 4K; the quality ceiling is 2K.
+
+90
+00:05:33,690 --> 00:05:35,260
+Four lines to take away.
+
+91
+00:05:35,260 --> 00:05:39,190
+Lock people: true first-frame anchor, per-person seat table,
+
+92
+00:05:39,190 --> 00:05:44,500
+positive count gate. Lock the clip: single render with internal windows, never external concat,
+
+93
+00:05:44,500 --> 00:05:48,140
+repeat the camera lock verbatim. Lock faces:
+
+94
+00:05:48,140 --> 00:05:52,840
+2K two-stage latent sharpens with zero side effects, but 24-pixel features need a closer camera, not an upscaler.
+
+95
+00:05:52,840 --> 00:05:57,090
+Discipline: official values first, batch shell probes, four-part quantified QC,
+
+96
+00:05:57,090 --> 00:05:58,650
+never overclaim.
+
+97
+00:05:58,650 --> 00:06:01,920
+The full post-mortem, failure matrix and evidence images are on GitHub.
+
+98
+00:06:01,920 --> 00:06:04,340
+Next time: latent handoff for long clips.
+
