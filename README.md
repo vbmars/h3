@@ -32,6 +32,13 @@ python ~/.workbuddy/skills/experience-relay/scripts/exp.py start
 | [`evidence/`](evidence/) | 1:1 对比与实测证据图：`2026-12-28/`（由近拉远极端小脸、2K/4K 上限、A2 底座总览、facefix 失败矩阵、T-03 三路等 9 张） |
 | [`logs/`](logs/) | 工作日志：`2026-12-26.md` 等（已脱敏：GPU 服务器地址替换为 `<GPU_HOST>`，端口替换为 `<GPU_PORT>`） |
 
+## 已发布 YouTube 视频（频道 `zhi wu`）
+
+- [AI 视频一整天踩完三个坑：串位、长片崩、小脸糊｜MiniMax H3 实战复盘（中英双语）](https://www.youtube.com/watch?v=A6x1iRXu_74) — 2026-12-29 公开，6:05，对应 `youtube/day20261228/` 与 `notes/2026-12-28-全天技术研究过程复盘-挫折教训与可复用做法.md`
+- [H3实战 三定法 小脸 拖影 武打 中英双语](https://www.youtube.com/watch?v=DPZ94TnMVU8) — 2026-12-26 公开，5:31，对应 `notes/2026-12-26-H3三定法.md`
+
+> 频道未做手机号验证时，YouTube 不允许上传自定义缩略图、也不允许描述中可点击外链；在 `youtube.com/verify` 完成 +86 验证后可补传 `thumbnail_*.jpg`。视频已内嵌中英硬字幕与「云智慧」常驻角标。
+
 ## 快速上手
 
 ```bash
