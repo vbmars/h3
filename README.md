@@ -30,7 +30,7 @@ python ~/.workbuddy/skills/experience-relay/scripts/exp.py start
 | [`TODO.md`](TODO.md) | **活文档**：当前主线、进行中、P0–P2 待办队列（`T-xx`）、已定结论、环境入口、交接记录。接手先读它，收尾先改它 |
 | [`notes/`](notes/) | 经验总结：`2026-12-26-H3三定法.md`（三定法：定脸 / 定影 / 定势 + 视频传播与双语字幕工艺 + 踩坑清单）；`2026-12-27-经验接力协议.md`（接力协议 + Tela 0.6.1 / 视频放大模型评估交接）；`2026-12-28-全天技术研究过程复盘-挫折教训与可复用做法.md`（全天时间线、串位/长片/小脸失败矩阵、2K/4K 上限、8 条教训与可抄 SOP）；`2026-12-29-EverWorldOmni-Ref2VA人脸参考与ComfyUI-Autogrow坑.md`（Omni Turbo 官方工作流、六段式提示词、Autogrow 展平键与身份参考实测）；`2026-12-29-HandTie底模Ref2VA远景中景近景对照.md`（handtie 未剪枝 8 步蒸馏在 ComfyUI 原生 Ref2VA 的调度差异、/free 腾显存与远/中/近景单变量对照） |
 | [`relay/exp.py`](relay/exp.py) | 接力工具单入口：`start` / `todo` / `sync-assets` / `push` / `pull`（脱敏扫描、rebase 防覆盖、push 后校验） |
-| [`skills/h3-fight-pipeline/`](skills/h3-fight-pipeline/) | H3 格斗/动作视频生产 Skill：`SKILL.md` + 5 篇 `references/`（去拖影、小脸、力学与向量、SOP、时间预算）+ 6 个 `scripts/` 闸门/派生脚本 + `assets/`（提示词模板、判分卡）+ **`assets/fight-v11/` 格斗 v11 复现包**（`RESTORE.md`、v11 提示词/构建脚本/base 与 v11 工作流 JSON/部署包/服务器实部署插件副本） |
+| [`skills/h3-fight-pipeline/`](skills/h3-fight-pipeline/) | H3 格斗/动作视频生产 Skill：`SKILL.md` + 6 篇 `references/`（去拖影、小脸、力学与向量、SOP、时间预算、**handtie + Pika 8 步用法归一**）+ 6 个 `scripts/` 闸门/派生脚本 + `assets/`（提示词模板、判分卡）+ **`assets/fight-v11/` 格斗 v11 复现包**（`RESTORE.md`、v11 提示词/构建脚本/base 与 v11 工作流 JSON/部署包/服务器实部署插件副本） |
 | [`brand/`](brand/) | 「云智慧」品牌徽记默认佩戴规范：`README.md`、`stamp.py`、`yunzhihui_logo.png`（透明底 810×492）、`yunzhihui_logo_dark.png` |
 | [`youtube/`](youtube/) | 技术分享视频渲染引擎：`engine.py`（底图/卡片/多图 spotlight/edge-tts 词级时间戳/硬字幕合成）、`shots_v3.py`（13 镜文案与旁白）、`run.py`（入口）、`day20261228/`（全天复盘中英双语片 14 镜 + 封面 + 双语 SRT + 上传包） |
 | [`evidence/`](evidence/) | 1:1 对比与实测证据图：`2026-12-28/`（由近拉远极端小脸、2K/4K 上限、A2 底座总览、facefix 失败矩阵、T-03 三路等 9 张） |

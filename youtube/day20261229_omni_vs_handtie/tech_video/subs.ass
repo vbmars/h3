@@ -1,0 +1,101 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Microsoft YaHei,38,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,2.2,1,2,70,70,10,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:03.87,Default,,0,0,0,,今天做一个双模型比对：EverWorld Omni 一零剪枝版，\N{\fs25\c&H00F0DCCD&\b0}Today is a head-to-head between EverWorld Omni 1.0 pruned and HandTie,
+Dialogue: 0,0:00:03.87,0:00:06.43,Default,,0,0,0,,和我们已经用了一整天的 HandTie。\N{\fs25\c&H00F0DCCD&\b0}our checkpoint from yesterday. Identical inputs: a single portrait as Picture 1,
+Dialogue: 0,0:00:06.43,0:00:11.76,Default,,0,0,0,,输入完全一样：一张单人脸特写当图片一，一张婚礼大厅当图片二。\N{\fs25\c&H00F0DCCD&\b0}and a wedding hall as Picture 2. Omni produced a black-haired woman in red — identity transferred,
+Dialogue: 0,0:00:11.76,0:00:15.03,Default,,0,0,0,,Omni 生成的是红衣黑发女性，身份迁移成立，\N{\fs25\c&H00F0DCCD&\b0}but the wardrobe drifted.
+Dialogue: 0,0:00:15.03,0:00:17.18,Default,,0,0,0,,但造型和参考有偏差。\N{\fs25\c&H00F0DCCD&\b0}HandTie produced the bride in a veil and red scarf,
+Dialogue: 0,0:00:17.18,0:00:19.98,Default,,0,0,0,,HandTie 出的则是白纱加红围巾的新娘，\N{\fs25\c&H00F0DCCD&\b0}and we also ran close, medium and wide shots.
+Dialogue: 0,0:00:19.98,0:00:23.16,Default,,0,0,0,,还顺手跑了近、中、远三档景别。\N{\fs25\c&H00F0DCCD&\b0}Is the difference from architecture,
+Dialogue: 0,0:00:23.16,0:00:26.37,Default,,0,0,0,,差别到底来自架构、调度，还是参数？\N{\fs25\c&H00F0DCCD&\b0}scheduling, or parameters?
+Dialogue: 0,0:00:26.37,0:00:29.18,Default,,0,0,0,,我们把底盘钉死后逐项拆开看。\N{\fs25\c&H00F0DCCD&\b0}We pinned everything else down and took it apart.
+Dialogue: 0,0:00:29.72,0:00:31.29,Default,,0,0,0,,先看两位选手。\N{\fs25\c&H00F0DCCD&\b0}Meet the two checkpoints.
+Dialogue: 0,0:00:31.29,0:00:34.35,Default,,0,0,0,,Omni 一零官方剪枝版只有十九点六八 G，\N{\fs25\c&H00F0DCCD&\b0}Official Omni 1.0 pruned is 19.68 GB,
+Dialogue: 0,0:00:34.35,0:00:38.40,Default,,0,0,0,,把十三 B 参数的 AdaLN 投影换成 FP32 的曲线表，\N{\fs25\c&H00F0DCCD&\b0}replacing the 13B AdaLN projection with an FP32 curve table and running 6-step lcm with Use Base schedule off.
+Dialogue: 0,0:00:38.40,0:00:42.92,Default,,0,0,0,,配六步 lcm 手动 sigma，要求关闭 Use Base schedule。\N{\fs25\c&H00F0DCCD&\b0}HandTie
+Dialogue: 0,0:00:42.92,0:00:45.88,Default,,0,0,0,,HandTie 是二十一点五 G 未剪枝 INT8，\N{\fs25\c&H00F0DCCD&\b0}is a 21.5 GB unpruned INT8 checkpoint baked from an 8-step PikaDMAD distillation,
+Dialogue: 0,0:00:45.88,0:00:49.18,Default,,0,0,0,,元数据写明是 PikaDMAD 八步蒸馏烘焙，\N{\fs25\c&H00F0DCCD&\b0}keeping
+Dialogue: 0,0:00:49.18,0:00:54.96,Default,,0,0,0,,同时保留 adaln_proj 和曲线表，所以必须回到官方 ComfyUI 基线：\N{\fs25\c&H00F0DCCD&\b0}both adaln_proj and the curve table — so it must use the official ComfyUI baseline:
+Dialogue: 0,0:00:54.96,0:00:58.34,Default,,0,0,0,,simple 调度、八步 euler、CFG 一点零。\N{\fs25\c&H00F0DCCD&\b0}simple 8-step euler, CFG 1.0.
+Dialogue: 0,0:00:58.34,0:01:02.53,Default,,0,0,0,,两者共用同一套 Qwen3VL 三十二 B 编码器和双 VAE，\N{\fs25\c&H00F0DCCD&\b0}Both share the same Qwen3VL-32B encoder and dual VAEs,
+Dialogue: 0,0:01:02.53,0:01:04.69,Default,,0,0,0,,都不挂任何加速 LoRA。\N{\fs25\c&H00F0DCCD&\b0}with no acceleration LoRA.
+Dialogue: 0,0:01:04.73,0:01:08.91,Default,,0,0,0,,为了保证可比，我们把底盘钉死：图片一必须是单人脸特写，\N{\fs25\c&H00F0DCCD&\b0}To keep it comparable, we pinned the baseline.
+Dialogue: 0,0:01:08.91,0:01:16.61,Default,,0,0,0,,不能拿多图拼贴；图片二是大厅锚图；ref_image_size 选官方身份保真档 max；\N{\fs25\c&H00F0DCCD&\b0}Picture 1 must be a single portrait, never a collage; Picture 2 is the hall anchor; ref_image_size uses the official identity-fidelity setting 'max'.
+Dialogue: 0,0:01:16.61,0:01:20.37,Default,,0,0,0,,七百六十八乘四百四十八、一百二十四帧、种子四十二、\N{\fs25\c&H00F0DCCD&\b0}768 by 448, 124 frames, seed 42,
+Dialogue: 0,0:01:20.37,0:01:22.68,Default,,0,0,0,,六段式提示词、无 LoRA。\N{\fs25\c&H00F0DCCD&\b0}six-section prompt, no LoRA.
+Dialogue: 0,0:01:22.68,0:01:26.90,Default,,0,0,0,,HandTie 的近中远三档，只改详细描写第一句的景别标记，\N{\fs25\c&H00F0DCCD&\b0}For HandTie's three shots, only the framing token in the first sentence changes;
+Dialogue: 0,0:01:26.90,0:01:29.72,Default,,0,0,0,,身份和场景锚句一个字都不动。\N{\fs25\c&H00F0DCCD&\b0}identity and scene anchors stay verbatim.
+Dialogue: 0,0:01:29.72,0:01:34.11,Default,,0,0,0,,切底模之前还要先调 ComfyUI 的 free 接口卸掉常驻模型，\N{\fs25\c&H00F0DCCD&\b0}Before switching checkpoints, call ComfyUI's /free endpoint to unload the resident model,
+Dialogue: 0,0:01:34.11,0:01:38.05,Default,,0,0,0,,否则二十八 G 叠加二十一点五 G 会直接爆显存。\N{\fs25\c&H00F0DCCD&\b0}or 28 GB plus 21.5 GB will OOM.
+Dialogue: 0,0:01:38.14,0:01:41.42,Default,,0,0,0,,中间踩了一个很隐秘的坑，值得单独讲。\N{\fs25\c&H00F0DCCD&\b0}Here is a subtle trap worth its own slide.
+Dialogue: 0,0:01:41.42,0:01:44.48,Default,,0,0,0,,ComfyUI 零点四九的 Autogrow 动态输入，\N{\fs25\c&H00F0DCCD&\b0}ComfyUI 0.49 Autogrow dynamic inputs require flattened API keys like ref_images.ref_image_0,
+Dialogue: 0,0:01:44.48,0:01:50.51,Default,,0,0,0,,在 API 里必须写展平键，ref_images 点 ref_image_0，\N{\fs25\c&H00F0DCCD&\b0}not a nested dictionary. My first two runs used the nested form:
+Dialogue: 0,0:01:50.51,0:01:52.30,Default,,0,0,0,,而不是嵌套一个字典。\N{\fs25\c&H00F0DCCD&\b0}no error was raised,
+Dialogue: 0,0:01:52.30,0:01:56.81,Default,,0,0,0,,我前两轮传了嵌套结构，服务端不报错，参考图却被静默判空，\N{\fs25\c&H00F0DCCD&\b0}the references were silently dropped, and two completely different portraits produced nearly identical frames.
+Dialogue: 0,0:01:56.81,0:02:00.46,Default,,0,0,0,,换了两张完全不同的图，输出几乎逐帧一样。\N{\fs25\c&H00F0DCCD&\b0}A quick diagnostic:
+Dialogue: 0,0:02:00.46,0:02:04.53,Default,,0,0,0,,快速判据特别实用：参考图没吃进去时每步十点五秒，\N{\fs25\c&H00F0DCCD&\b0}10.5 seconds per step means references were ignored;
+Dialogue: 0,0:02:04.53,0:02:08.55,Default,,0,0,0,,真正生效后升到十四点四秒，身份才跟着出现。\N{\fs25\c&H00F0DCCD&\b0}14.4 seconds per step means they loaded and identity appears.
+Dialogue: 0,0:02:08.55,0:02:12.03,Default,,0,0,0,,这个规范与底模无关，两种模型都要遵守。\N{\fs25\c&H00F0DCCD&\b0}This rule is checkpoint-independent.
+Dialogue: 0,0:02:12.13,0:02:13.89,Default,,0,0,0,,先看 Omni 的成片。\N{\fs25\c&H00F0DCCD&\b0}Here is Omni's output. Six official steps,
+Dialogue: 0,0:02:13.89,0:02:18.89,Default,,0,0,0,,按官方工作流六步跑完，一百二十点六秒、峰值二十八点一七 G，\N{\fs25\c&H00F0DCCD&\b0}120.6 seconds, 28.17 GB peak, 24 fps with native stereo.
+Dialogue: 0,0:02:18.89,0:02:21.40,Default,,0,0,0,,二十四帧每秒、原生立体声。\N{\fs25\c&H00F0DCCD&\b0}A black-haired Asian woman in red walks into the hall;
+Dialogue: 0,0:02:21.40,0:02:27.02,Default,,0,0,0,,红衣黑发的亚洲女性走进大厅，五官、发型、红领都和图片一对得上，\N{\fs25\c&H00F0DCCD&\b0}her face, hairstyle and red collar match Picture 1, while the setting comes from Picture 2.
+Dialogue: 0,0:02:27.02,0:02:31.36,Default,,0,0,0,,场景来自图片二，这是一次真正成立的零样本身份参考。\N{\fs25\c&H00F0DCCD&\b0}Zero-shot identity reference genuinely worked.
+Dialogue: 0,0:02:31.36,0:02:39.10,Default,,0,0,0,,但它把白纱红围巾的新娘造型解读成了红衣，说明剪枝 Turbo 在单参考造型保持上还有偏差。\N{\fs25\c&H00F0DCCD&\b0}But it reinterpreted the veil-and-red-scarf bride as a red outfit, so the pruned Turbo still drifts on wardrobe with a single reference.
+Dialogue: 0,0:02:39.20,0:02:40.81,Default,,0,0,0,,再看 HandTie。\N{\fs25\c&H00F0DCCD&\b0}Now HandTie.
+Dialogue: 0,0:02:40.81,0:02:44.29,Default,,0,0,0,,八步 euler 加上动态块加载，三档全部成功，\N{\fs25\c&H00F0DCCD&\b0}With 8-step euler and dynamic block loading, all three shots succeeded: 160.8 s close,
+Dialogue: 0,0:02:44.29,0:02:49.86,Default,,0,0,0,,近景一百六十点八秒、中景一百五十五点八秒、远景一百四十点四秒。\N{\fs25\c&H00F0DCCD&\b0}155.8 s medium, 140.4 s wide. At frame 60 of the close-up, eye shape, nose, lips,
+Dialogue: 0,0:02:49.86,0:02:55.83,Default,,0,0,0,,近景第六十帧，眼型、鼻梁、唇形、发髻和珠花都与参考对得上。\N{\fs25\c&H00F0DCCD&\b0}updo and hair ornaments all match the reference. In the medium shot the face stays clear and other guests appear naturally,
+Dialogue: 0,0:02:55.83,0:03:00.03,Default,,0,0,0,,中景半身，脸仍然清晰，大厅里的其他人物也自然出现，\N{\fs25\c&H00F0DCCD&\b0}confirming the hall anchor from Picture 2.
+Dialogue: 0,0:03:00.03,0:03:02.34,Default,,0,0,0,,说明场景锚来自图片二。\N{\fs25\c&H00F0DCCD&\b0}In the wide shot the subject is small and fine features cannot be judged,
+Dialogue: 0,0:03:02.34,0:03:06.87,Default,,0,0,0,,远景里人物占比很小，五官无法细判，但白纱、红围巾、\N{\fs25\c&H00F0DCCD&\b0}but the veil, red scarf and updo anchors hold.
+Dialogue: 0,0:03:06.87,0:03:08.89,Default,,0,0,0,,黑发髻的锚定没有丢。\N{\fs25\c&H00F0DCCD&\b0}Across all three there were no swaps,
+Dialogue: 0,0:03:08.89,0:03:13.78,Default,,0,0,0,,三档全程没有串脸、换人或者崩脸，景别单变量确实生效。\N{\fs25\c&H00F0DCCD&\b0}identity breaks or collapse — the framing token worked as a single variable.
+Dialogue: 0,0:03:14.37,0:03:18.04,Default,,0,0,0,,把四张图并排放大：参考脸、Omni 的第六十帧、\N{\fs25\c&H00F0DCCD&\b0}Four frames side by side: the reference, Omni at frame 60,
+Dialogue: 0,0:03:18.04,0:03:21.76,Default,,0,0,0,,HandTie 近景第六十帧、HandTie 中景第六十帧。\N{\fs25\c&H00F0DCCD&\b0}HandTie close at frame 60, and HandTie medium at frame 60.
+Dialogue: 0,0:03:21.76,0:03:24.52,Default,,0,0,0,,HandTie 的白纱红围巾与参考高度一致，\N{\fs25\c&H00F0DCCD&\b0}HandTie matches the veil and red scarf closely and looks sharper on mid and close faces.
+Dialogue: 0,0:03:24.52,0:03:27.90,Default,,0,0,0,,中近景五官也更实；Omni 的五官迁移成立，\N{\fs25\c&H00F0DCCD&\b0}Omni's facial transfer is valid,
+Dialogue: 0,0:03:27.90,0:03:30.08,Default,,0,0,0,,但服装被解读成红衣。\N{\fs25\c&H00F0DCCD&\b0}but the outfit drifted to red.
+Dialogue: 0,0:03:30.08,0:03:34.06,Default,,0,0,0,,反过来说，Omni 只用了六步，快了约三十到四十秒，\N{\fs25\c&H00F0DCCD&\b0}Conversely, Omni uses only 6 steps, is 30 to 40 seconds faster,
+Dialogue: 0,0:03:34.06,0:03:40.54,Default,,0,0,0,,显存也低了近三 G，而且它是官方单文件支持 Compose2VA 首尾帧加多参考的方案，\N{\fs25\c&H00F0DCCD&\b0}uses nearly 3 GB less VRAM,
+Dialogue: 0,0:03:40.54,0:03:42.06,Default,,0,0,0,,生态更完整。\N{\fs25\c&H00F0DCCD&\b0}and officially supports Compose2VA with first/last frames and multi-reference.
+Dialogue: 0,0:03:42.16,0:03:44.05,Default,,0,0,0,,把硬数据摆在一起。\N{\fs25\c&H00F0DCCD&\b0}Here are the hard numbers.
+Dialogue: 0,0:03:44.05,0:03:47.12,Default,,0,0,0,,Omni 一百二十点六秒、二十八点一七 G；\N{\fs25\c&H00F0DCCD&\b0}Omni: 120.6 seconds and 28.17 GB. HandTie:
+Dialogue: 0,0:03:47.12,0:03:50.02,Default,,0,0,0,,HandTie 三档一百四十到一百六十一秒，\N{\fs25\c&H00F0DCCD&\b0}140 to 161 seconds across the three shots, peaking at 31.96 GB — right against the 32 GB ceiling.
+Dialogue: 0,0:03:50.02,0:03:53.61,Default,,0,0,0,,峰值三十一点九六 G，已经贴着三十二 G 上限。\N{\fs25\c&H00F0DCCD&\b0}Both pass identity fidelity,
+Dialogue: 0,0:03:53.61,0:03:58.57,Default,,0,0,0,,身份保真两边都过，HandTie 在造型和中近景五官上略胜。\N{\fs25\c&H00F0DCCD&\b0}with HandTie slightly ahead on wardrobe and mid/close facial detail. But be honest:
+Dialogue: 0,0:03:58.57,0:04:03.00,Default,,0,0,0,,但必须诚实说明：远景小脸这一项，两边这次都是零处理，\N{\fs25\c&H00F0DCCD&\b0}neither model received any small-face treatment in the wide shot.
+Dialogue: 0,0:04:03.00,0:04:05.70,Default,,0,0,0,,不能把「不崩」说成「小脸变清晰」。\N{\fs25\c&H00F0DCCD&\b0}'Did not break' is not the same as 'small faces became sharp'.
+Dialogue: 0,0:04:05.80,0:04:08.86,Default,,0,0,0,,关于远景小脸，必须把边界说清楚。\N{\fs25\c&H00F0DCCD&\b0}Let's be precise about small faces.
+Dialogue: 0,0:04:08.86,0:04:13.57,Default,,0,0,0,,这次三档都是七百六十八乘四百四十八直出，没有接 latent 放大、\N{\fs25\c&H00F0DCCD&\b0}All three shots were direct 768 by 448 outputs: no latent upscaler,
+Dialogue: 0,0:04:13.57,0:04:17.48,Default,,0,0,0,,没有 facefix、没有 RefMod、也没出二 K 或四 K。\N{\fs25\c&H00F0DCCD&\b0}no facefix, no RefMod, no 2K or 4K. A distant face has only a few dozen pixels,
+Dialogue: 0,0:04:17.48,0:04:22.49,Default,,0,0,0,,远景脸本身只有几十个像素，模型没法凭空造出大脸级五官。\N{\fs25\c&H00F0DCCD&\b0}so no model can invent large-face detail.
+Dialogue: 0,0:04:22.49,0:04:28.10,Default,,0,0,0,,我们昨天已经验证过的有效解法，是 Tela 零点六一的原生 latent 两阶段放大，\N{\fs25\c&H00F0DCCD&\b0}The validated fix from yesterday is Tela 0.6.1's native two-stage latent upscaler,
+Dialogue: 0,0:04:28.10,0:04:36.45,Default,,0,0,0,,六加二步到一千九百二十乘一千零八十八，末段小脸 ROI 拉普拉斯从一百一十九点零四升到二百五十二点零四，\N{\fs25\c&H00F0DCCD&\b0}6+2 steps to 1920 by 1088, which raised the small-face ROI Laplacian from 119.04 to 252.04 — with 2K beating 4K.
+Dialogue: 0,0:04:36.45,0:04:38.33,Default,,0,0,0,,二 K 优于四 K。\N{\fs25\c&H00F0DCCD&\b0}But HandTie already peaked at 31.96 GB here,
+Dialogue: 0,0:04:38.33,0:04:41.47,Default,,0,0,0,,但这台卡的 HandTie 峰值已经三十一点九六 G，\N{\fs25\c&H00F0DCCD&\b0}so a follow-up requires stopping ComfyUI
+Dialogue: 0,0:04:41.47,0:04:44.10,Default,,0,0,0,,补做前必须先停服腾显存。\N{\fs25\c&H00F0DCCD&\b0}to free VRAM first.
+Dialogue: 0,0:04:44.20,0:04:45.49,Default,,0,0,0,,所以怎么选？\N{\fs25\c&H00F0DCCD&\b0}So which one?
+Dialogue: 0,0:04:45.49,0:04:49.16,Default,,0,0,0,,如果你要官方的 Compose2VA 首尾帧加多参考、\N{\fs25\c&H00F0DCCD&\b0}Pick Omni pruned if you need official Compose2VA first/last frames and multi-reference,
+Dialogue: 0,0:04:49.16,0:04:53.92,Default,,0,0,0,,要六步快速迭代、或者显存需要留余量，选 Omni 剪枝版。\N{\fs25\c&H00F0DCCD&\b0}fast 6-step iteration, or VRAM headroom.
+Dialogue: 0,0:04:53.92,0:04:58.01,Default,,0,0,0,,如果你更看重单参考下人物造型和中近景五官贴合，\N{\fs25\c&H00F0DCCD&\b0}Pick HandTie if single-reference wardrobe fidelity and mid/close facial detail matter most,
+Dialogue: 0,0:04:58.01,0:05:01.17,Default,,0,0,0,,而且已经在 Tela 生态里，选 HandTie。\N{\fs25\c&H00F0DCCD&\b0}or if you already live in the Tela ecosystem. Two shared rules:
+Dialogue: 0,0:05:01.17,0:05:06.89,Default,,0,0,0,,两条共同前提不能忘：上手前先看实际素材，别把拼贴图当单人脸参考；\N{\fs25\c&H00F0DCCD&\b0}inspect your actual inputs first and never feed a collage as Picture 1;
+Dialogue: 0,0:05:06.89,0:05:11.00,Default,,0,0,0,,参数先查官方推荐值再上机，Autogrow 键要展平，\N{\fs25\c&H00F0DCCD&\b0}look up official recommended values before running, flatten Autogrow keys,
+Dialogue: 0,0:05:11.00,0:05:13.48,Default,,0,0,0,,验收一律同帧一比一目视。\N{\fs25\c&H00F0DCCD&\b0}and always verify with 1:1 visual comparison.
+Dialogue: 0,0:05:13.57,0:05:18.15,Default,,0,0,0,,两组实测的完整配方、工作流参数、展平键写法和判分图，\N{\fs25\c&H00F0DCCD&\b0}Full recipes, workflow parameters,
+Dialogue: 0,0:05:18.15,0:05:21.87,Default,,0,0,0,,都已经整理进 GitHub 的 vbmars/h3 仓库。\N{\fs25\c&H00F0DCCD&\b0}flattened-key syntax and 1:1 evidence from both runs are in vbmars/h3 on GitHub. Next up:
+Dialogue: 0,0:05:21.87,0:05:25.50,Default,,0,0,0,,下一段可以测 Compose2VA 的首尾帧加多参考，\N{\fs25\c&H00F0DCCD&\b0}Compose2VA first/last-frame multi-reference,
+Dialogue: 0,0:05:25.50,0:05:30.91,Default,,0,0,0,,或者切到 Tela 零点六一，把今天没做的远景小脸潜空间放大补上。\N{\fs25\c&H00F0DCCD&\b0}or switching to Tela 0.6.1 to add the latent upscaling pass we skipped today.
+Dialogue: 0,0:05:30.91,0:05:33.02,Default,,0,0,0,,感谢观看，我们下期见。\N{\fs25\c&H00F0DCCD&\b0}Thanks for watching — see you in the next one.

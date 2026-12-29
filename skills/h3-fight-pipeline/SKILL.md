@@ -114,6 +114,7 @@ python $SK/desmear_gate.py <prompt>               # 反拖影禁令 + SHARPNESS 
 - `references/h3-face-melt-resolution.md` — H3 小脸融化/画面发糊专项：原生 1–2 MP 局部重渲 + 关 Turbo/LoRA + 逐帧 Lanczos 下采样工作流（与拖影区分）；§9 为端到端 F0–F7 执行 SOP
 - `scripts/hires_face_api.py` / `scripts/downscale_lanczos_api.py` — 小脸修复 F2 派生 2MP API（只改分辨率+前缀、带校验与 diff） / F4 生成 Lanczos 缩回主线 API（已按 0.49 实测接口校正）
 - `references/pipeline-sop.md` — ComfyUI H3/Tela 画布工程 SOP、批处理纪律、验收流程
+- `references/handtie-pika-turbo.md` — **handtie + Pika H3 Flex Turbo 8 步用法归一**：官方推荐配方（7 文件选型 / strength 1.0 / CFG 1.0 / shift 6.0|12.0+3.0）、RunningHub p82 实跑配方与偏离标注、本机 handtie_v2Sing 基线边界与 T-17 A/B 计划
 - **长视频 / 长镜头 / latent extend 请看独立 Skill `h3-long-video`**（`~/.workbuddy/skills/h3-long-video/SKILL.md` + `references/extend-vs-windowing.md`）：整镜一次窗口化 141/39/warmup:2:5、57 项补丁、`--extend` 方向与互斥、QC 边界帧差判据
 - `scripts/time_budget_gate.py` / `hit_reality_gate.py` / `impact_gate.py` / `desmear_gate.py` — 四道发送前机械 gate
 - `assets/prompt-template.txt` — 英文槽位模板（含 SHARPNESS 与 STRICT MECHANICS）

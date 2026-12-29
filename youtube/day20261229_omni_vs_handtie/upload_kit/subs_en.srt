@@ -1,0 +1,352 @@
+1
+00:00:00,100 --> 00:00:03,870
+Today is a head-to-head between EverWorld Omni 1.0 pruned and HandTie,
+
+2
+00:00:03,870 --> 00:00:06,430
+our checkpoint from yesterday. Identical inputs: a single portrait as Picture 1,
+
+3
+00:00:06,430 --> 00:00:11,760
+and a wedding hall as Picture 2. Omni produced a black-haired woman in red — identity transferred,
+
+4
+00:00:11,760 --> 00:00:15,030
+but the wardrobe drifted.
+
+5
+00:00:15,030 --> 00:00:17,180
+HandTie produced the bride in a veil and red scarf,
+
+6
+00:00:17,180 --> 00:00:19,980
+and we also ran close, medium and wide shots.
+
+7
+00:00:19,980 --> 00:00:23,160
+Is the difference from architecture,
+
+8
+00:00:23,160 --> 00:00:26,370
+scheduling, or parameters?
+
+9
+00:00:26,370 --> 00:00:29,180
+We pinned everything else down and took it apart.
+
+10
+00:00:29,720 --> 00:00:31,290
+Meet the two checkpoints.
+
+11
+00:00:31,290 --> 00:00:34,350
+Official Omni 1.0 pruned is 19.68 GB,
+
+12
+00:00:34,350 --> 00:00:38,400
+replacing the 13B AdaLN projection with an FP32 curve table and running 6-step lcm with Use Base schedule off.
+
+13
+00:00:38,400 --> 00:00:42,920
+HandTie
+
+14
+00:00:42,920 --> 00:00:45,880
+is a 21.5 GB unpruned INT8 checkpoint baked from an 8-step PikaDMAD distillation,
+
+15
+00:00:45,880 --> 00:00:49,180
+keeping
+
+16
+00:00:49,180 --> 00:00:54,960
+both adaln_proj and the curve table — so it must use the official ComfyUI baseline:
+
+17
+00:00:54,960 --> 00:00:58,340
+simple 8-step euler, CFG 1.0.
+
+18
+00:00:58,340 --> 00:01:02,530
+Both share the same Qwen3VL-32B encoder and dual VAEs,
+
+19
+00:01:02,530 --> 00:01:04,690
+with no acceleration LoRA.
+
+20
+00:01:04,730 --> 00:01:08,910
+To keep it comparable, we pinned the baseline.
+
+21
+00:01:08,910 --> 00:01:16,610
+Picture 1 must be a single portrait, never a collage; Picture 2 is the hall anchor; ref_image_size uses the official identity-fidelity setting 'max'.
+
+22
+00:01:16,610 --> 00:01:20,370
+768 by 448, 124 frames, seed 42,
+
+23
+00:01:20,370 --> 00:01:22,680
+six-section prompt, no LoRA.
+
+24
+00:01:22,680 --> 00:01:26,900
+For HandTie's three shots, only the framing token in the first sentence changes;
+
+25
+00:01:26,900 --> 00:01:29,720
+identity and scene anchors stay verbatim.
+
+26
+00:01:29,720 --> 00:01:34,110
+Before switching checkpoints, call ComfyUI's /free endpoint to unload the resident model,
+
+27
+00:01:34,110 --> 00:01:38,050
+or 28 GB plus 21.5 GB will OOM.
+
+28
+00:01:38,140 --> 00:01:41,420
+Here is a subtle trap worth its own slide.
+
+29
+00:01:41,420 --> 00:01:44,480
+ComfyUI 0.49 Autogrow dynamic inputs require flattened API keys like ref_images.ref_image_0,
+
+30
+00:01:44,480 --> 00:01:50,510
+not a nested dictionary. My first two runs used the nested form:
+
+31
+00:01:50,510 --> 00:01:52,300
+no error was raised,
+
+32
+00:01:52,300 --> 00:01:56,810
+the references were silently dropped, and two completely different portraits produced nearly identical frames.
+
+33
+00:01:56,810 --> 00:02:00,460
+A quick diagnostic:
+
+34
+00:02:00,460 --> 00:02:04,530
+10.5 seconds per step means references were ignored;
+
+35
+00:02:04,530 --> 00:02:08,550
+14.4 seconds per step means they loaded and identity appears.
+
+36
+00:02:08,550 --> 00:02:12,030
+This rule is checkpoint-independent.
+
+37
+00:02:12,130 --> 00:02:13,890
+Here is Omni's output. Six official steps,
+
+38
+00:02:13,890 --> 00:02:18,890
+120.6 seconds, 28.17 GB peak, 24 fps with native stereo.
+
+39
+00:02:18,890 --> 00:02:21,400
+A black-haired Asian woman in red walks into the hall;
+
+40
+00:02:21,400 --> 00:02:27,020
+her face, hairstyle and red collar match Picture 1, while the setting comes from Picture 2.
+
+41
+00:02:27,020 --> 00:02:31,360
+Zero-shot identity reference genuinely worked.
+
+42
+00:02:31,360 --> 00:02:39,100
+But it reinterpreted the veil-and-red-scarf bride as a red outfit, so the pruned Turbo still drifts on wardrobe with a single reference.
+
+43
+00:02:39,200 --> 00:02:40,810
+Now HandTie.
+
+44
+00:02:40,810 --> 00:02:44,290
+With 8-step euler and dynamic block loading, all three shots succeeded: 160.8 s close,
+
+45
+00:02:44,290 --> 00:02:49,860
+155.8 s medium, 140.4 s wide. At frame 60 of the close-up, eye shape, nose, lips,
+
+46
+00:02:49,860 --> 00:02:55,830
+updo and hair ornaments all match the reference. In the medium shot the face stays clear and other guests appear naturally,
+
+47
+00:02:55,830 --> 00:03:00,030
+confirming the hall anchor from Picture 2.
+
+48
+00:03:00,030 --> 00:03:02,340
+In the wide shot the subject is small and fine features cannot be judged,
+
+49
+00:03:02,340 --> 00:03:06,870
+but the veil, red scarf and updo anchors hold.
+
+50
+00:03:06,870 --> 00:03:08,890
+Across all three there were no swaps,
+
+51
+00:03:08,890 --> 00:03:13,780
+identity breaks or collapse — the framing token worked as a single variable.
+
+52
+00:03:14,370 --> 00:03:18,040
+Four frames side by side: the reference, Omni at frame 60,
+
+53
+00:03:18,040 --> 00:03:21,760
+HandTie close at frame 60, and HandTie medium at frame 60.
+
+54
+00:03:21,760 --> 00:03:24,520
+HandTie matches the veil and red scarf closely and looks sharper on mid and close faces.
+
+55
+00:03:24,520 --> 00:03:27,900
+Omni's facial transfer is valid,
+
+56
+00:03:27,900 --> 00:03:30,080
+but the outfit drifted to red.
+
+57
+00:03:30,080 --> 00:03:34,060
+Conversely, Omni uses only 6 steps, is 30 to 40 seconds faster,
+
+58
+00:03:34,060 --> 00:03:40,540
+uses nearly 3 GB less VRAM,
+
+59
+00:03:40,540 --> 00:03:42,060
+and officially supports Compose2VA with first/last frames and multi-reference.
+
+60
+00:03:42,160 --> 00:03:44,050
+Here are the hard numbers.
+
+61
+00:03:44,050 --> 00:03:47,120
+Omni: 120.6 seconds and 28.17 GB. HandTie:
+
+62
+00:03:47,120 --> 00:03:50,020
+140 to 161 seconds across the three shots, peaking at 31.96 GB — right against the 32 GB ceiling.
+
+63
+00:03:50,020 --> 00:03:53,610
+Both pass identity fidelity,
+
+64
+00:03:53,610 --> 00:03:58,570
+with HandTie slightly ahead on wardrobe and mid/close facial detail. But be honest:
+
+65
+00:03:58,570 --> 00:04:03,000
+neither model received any small-face treatment in the wide shot.
+
+66
+00:04:03,000 --> 00:04:05,700
+'Did not break' is not the same as 'small faces became sharp'.
+
+67
+00:04:05,800 --> 00:04:08,860
+Let's be precise about small faces.
+
+68
+00:04:08,860 --> 00:04:13,570
+All three shots were direct 768 by 448 outputs: no latent upscaler,
+
+69
+00:04:13,570 --> 00:04:17,480
+no facefix, no RefMod, no 2K or 4K. A distant face has only a few dozen pixels,
+
+70
+00:04:17,480 --> 00:04:22,490
+so no model can invent large-face detail.
+
+71
+00:04:22,490 --> 00:04:28,100
+The validated fix from yesterday is Tela 0.6.1's native two-stage latent upscaler,
+
+72
+00:04:28,100 --> 00:04:36,450
+6+2 steps to 1920 by 1088, which raised the small-face ROI Laplacian from 119.04 to 252.04 — with 2K beating 4K.
+
+73
+00:04:36,450 --> 00:04:38,330
+But HandTie already peaked at 31.96 GB here,
+
+74
+00:04:38,330 --> 00:04:41,470
+so a follow-up requires stopping ComfyUI
+
+75
+00:04:41,470 --> 00:04:44,100
+to free VRAM first.
+
+76
+00:04:44,200 --> 00:04:45,490
+So which one?
+
+77
+00:04:45,490 --> 00:04:49,160
+Pick Omni pruned if you need official Compose2VA first/last frames and multi-reference,
+
+78
+00:04:49,160 --> 00:04:53,920
+fast 6-step iteration, or VRAM headroom.
+
+79
+00:04:53,920 --> 00:04:58,010
+Pick HandTie if single-reference wardrobe fidelity and mid/close facial detail matter most,
+
+80
+00:04:58,010 --> 00:05:01,170
+or if you already live in the Tela ecosystem. Two shared rules:
+
+81
+00:05:01,170 --> 00:05:06,890
+inspect your actual inputs first and never feed a collage as Picture 1;
+
+82
+00:05:06,890 --> 00:05:11,000
+look up official recommended values before running, flatten Autogrow keys,
+
+83
+00:05:11,000 --> 00:05:13,480
+and always verify with 1:1 visual comparison.
+
+84
+00:05:13,570 --> 00:05:18,150
+Full recipes, workflow parameters,
+
+85
+00:05:18,150 --> 00:05:21,870
+flattened-key syntax and 1:1 evidence from both runs are in vbmars/h3 on GitHub. Next up:
+
+86
+00:05:21,870 --> 00:05:25,500
+Compose2VA first/last-frame multi-reference,
+
+87
+00:05:25,500 --> 00:05:30,910
+or switching to Tela 0.6.1 to add the latent upscaling pass we skipped today.
+
+88
+00:05:30,910 --> 00:05:33,020
+Thanks for watching — see you in the next one.
+
