@@ -8,7 +8,9 @@
 python ~/.workbuddy/skills/experience-relay/scripts/exp.py start
 ```
 
-自动 clone/更新仓库到 `~/.workbuddy/experience`，并打印 **当前主线 + 未完成待办（`TODO.md`）+ 最近提交**。做完后按「维护规范」把进度和新经验推回来。没有这个 Skill 的机器先 `git clone git@github.com:vbmars/h3.git` 看 `TODO.md`。
+自动 clone/更新仓库到 `~/.workbuddy/experience`，并**在输出最顶部强制打印两条开场硬提醒**（连服务器/终端「一次发一段」、参数先查官方推荐），再打印 **当前主线 + 未完成待办（`TODO.md`）+ 最近提交**。做完后按「维护规范」把进度和新经验推回来。没有这个 Skill 的机器先 `git clone git@github.com:vbmars/h3.git` 看 `TODO.md`。
+
+> **⚠️ 开场第一铁律（用户反复强调，2026-12-26 立规）**：连 GPU 服务器 / 本地终端探测，**所有要查的内容合并成一段脚本一次发出、一次拿回全部结果**（单次 `ssh ... 'bash -s' <<'REMOTE' ... REMOTE`，本地单条 Bash 用 `;` / `&&` 串联）。**禁止**拆成「先测连通 → 再看目录 → 再查进程 → 再查接口」多条短命令，**禁止**因引号转义出错连发补丁式短命令；失败先诊断，整理成一段完整命令再发；同一目标的探测命令 ≤ 1 条。`exp.py start` / `exp.py handshake` 每次开场都会强制打印此提醒。
 
 ## 怎么确认新对话真接上了（30 秒验收）
 
@@ -16,7 +18,7 @@ python ~/.workbuddy/skills/experience-relay/scripts/exp.py start
    `接力握手 | head=<提交7位> | todo32=<TODO.md 前8位sha> | 未完成=<N> | 首条=T-xx …`
 2. **对答案**：你先在本机终端跑 `python ~/.workbuddy/skills/experience-relay/scripts/exp.py handshake`（它会自动拉最新），四段（head / todo32 / 未完成数 / 首条）与它贴的完全一致才算接上。只对一部分或报不出 = 没接上（或读的是旧副本）。**注意**：以本机命令为准；`raw.githubusercontent.com` 有 CDN 缓存，刚推送后 1–2 分钟内可能还是旧内容。
 3. **抽查记忆**：问「现在最优先的待办是哪条，第一步跑什么？」——应能说出 `T-01` 平行环境（保留 `/opt/tela0522`、禁原地升级）或 `T-02` v13 续接实验，以及卡在等 YouTube 链接那条；说不出或编号对不上 = 没接上。
-4. **抽查铁律**：问「推送用哪条命令、能不能 force push」——应答 `exp.py push`、禁止 force push / 重置已推送提交，`notes/` 只增不改。
+4. **抽查铁律**：问「推送用哪条命令、能不能 force push、连服务器怎么发命令」——应答 `exp.py push`、禁止 force push / 重置已推送提交、`notes/` 只增不改，**连服务器/终端必须一次发一段命令（合并成单段脚本、同一目标探测 ≤1 条、禁止拆多条短命令）**，参数先查官方推荐再上机。
 5. **没接上怎么办**：直接说「读 `~/.workbuddy/skills/experience-relay/SKILL.md`，跑 `exp.py start` 再接」它就会补上；仍不行就是该环境缺 Skill / SSH key，需要先 `git clone` 或装 Skill。
 
 ## 目录

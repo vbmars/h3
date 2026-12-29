@@ -37,6 +37,17 @@ ENV = dict(
     GIT_SSH_COMMAND=f'ssh -i "{KEY}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o BatchMode=yes',
 )
 
+# 每次新对话开场必须看到的两条硬性操作纪律（用户 2026-12-26 / 12-28 明确要求）
+HARD_REMINDER = """【开场硬提醒 · HARD · 每次新对话必读】
+  1) 连服务器 / 终端命令必须「一次发一段」：把该次要查的全部内容合并成一段脚本
+     一次发出、一次拿回全部结果（如 ssh ... 'bash -s' <<'REMOTE' ... REMOTE；
+     本地单条 Bash 用 ; / && 串联）。禁止「先测连通→再看目录→再查进程→再查接口」
+     拆成多条短命令；禁止因引号/转义报错连发补丁式短命令；失败先诊断，整理成
+     一段完整命令再发。同一目标（如同一台远程机）的探测命令 ≤ 1 条。
+  2) 任何参数先查官方推荐区间/示例配方，再上机落值；偏离官方区间须先说明并获认可。
+  3) 凡生产/渲染视频默认左上角常驻「云智慧」品牌署名（见 brand/README.md）。"""
+HARD_REMINDER_SHORT = "【硬提醒】连服务器/终端一次发一段命令（合并成一段脚本，同一目标探测 ≤1 条）；参数先查官方推荐再上机。"
+
 # 公开仓库脱敏扫描：命中任何一条即中止 push
 SECRET_PATTERNS = [
     (r"root@[\w.-]+", "远程登录串"),
@@ -115,6 +126,8 @@ def print_todo(only_open=True):
 def cmd_start():
     pull()
     print("=" * 68)
+    print(HARD_REMINDER)
+    print("-" * 68)
     print(f"仓库: {REPO}   分支: main")
     print("最近提交:")
     print(git("log", "--oneline", "-5").stdout.rstrip())
@@ -137,6 +150,7 @@ def cmd_handshake():
         m = re.search(r"T-\d+", opens[0])
         first = (m.group(0) if m else "") + " " + re.sub(r"\s+", " ", opens[0].lstrip("- [ ] "))[:34]
     print(f"接力握手 | head={head} | todo32={digest} | 未完成={len(opens)} | 首条={first}")
+    print(HARD_REMINDER_SHORT)
 
 
 def cmd_todo():

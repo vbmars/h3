@@ -1,6 +1,8 @@
 # TODO — 当前进度与待办（活文档）
 
 > **给新会话**：先跑 `python ~/.workbuddy/skills/experience-relay/scripts/exp.py start`（自动 clone/拉取并打印本文件摘要），再读你需要的 `notes/` / `skills/`。
+>
+> **⚠️【HARD · 开场第一铁律】连服务器 / 终端必须「一次发一段」**：所有要查的内容先合并成一段脚本一次发出、一次拿回全部结果（如单次 `ssh ... 'bash -s' <<'REMOTE' ... REMOTE`；本地单条 Bash 用 `;` / `&&` 串联）。**禁止**「先测连通 → 再看目录 → 再查进程 → 再查接口」拆成多条短命令，**禁止**因引号/转义报错连发补丁式短命令；失败先诊断，整理成一段完整命令再发；同一目标探测命令 ≤ 1 条。此提醒由 `exp.py start` 与 `exp.py handshake` 每次开场强制打印，不得跳过。
 > **收尾时必做**：① 改本文件的勾选状态、补「交接记录」；② 新经验写 `notes/YYYY-MM-DD-主题.md`；③ `exp.py push "..."`。
 > 本文件是仓库里**唯一允许原地改状态**的活文档；其余文件只新增/追加，不删不重写（防覆盖）。
 > 更新日期：2026-12-29
@@ -9,7 +11,7 @@
 - **日期**：2026-12-29 08:50
 - **上一节点做到哪**：2026-12-28 全天复盘文档、证据图与中英双语技术分享片已产出并开源；T-13 三组 3s 对照与 2K/4K 上限压测闭环。2026-12-29 已在 YouTube 公开上传全天复盘片（`A6x1iRXu_74`），并核实 12-26 三定法片（`DPZ94TnMVU8`）本来就是公开、1 次观看；两条链接已回填 README。
 - **当前主线**：YouTube 发布收尾已完成；下一步等用户定长片 latent 接法或机位层小脸取舍，不擅自扩线。
-- **禁区 / 别碰**：不回退或原地升级 `/opt/tela0522`；不再跑全幅 facefix、2MP 原生重渲、未通过目视的 facefix 交付；不挂 pika LoRA（今天全程 handtie + 无 LoRA）；**参数先查官方推荐**，**远程/终端命令一次发一段**。；重跑格斗或重启 ComfyUI 前先查 `TELA_EXECUTABLE` 与插件 `.runtime/`（2026-12-28 核查：ComfyUI 进程无该环境变量且 `.runtime/` 存在，勿擅自停服，见 T-15）
+- **禁区 / 别碰**：**【HARD】连服务器/终端一次发一段命令（合并成单段脚本一次发出，同一目标探测 ≤1 条，禁止拆成多条短命令或补丁式重试）**；**参数先查官方推荐**；不回退或原地升级 `/opt/tela0522`；不再跑全幅 facefix、2MP 原生重渲、未通过目视的 facefix 交付；不挂 pika LoRA（今天全程 handtie + 无 LoRA）；重跑格斗或重启 ComfyUI 前先查 `TELA_EXECUTABLE` 与插件 `.runtime/`（2026-12-28 核查：ComfyUI 进程无该环境变量且 `.runtime/` 存在，勿擅自停服，见 T-15）
 - **开工第一个动作**：读本节 → 读 `notes/2026-12-28-社区口碑提示词与A路线最后一杯重做.md` §5/§6 → 按用户指定目标动手，不擅自扩线。
 
 ## 当前主线
@@ -94,3 +96,4 @@
 - **2026-12-28 16:25（T-14 格斗 v11 复现包）**：用户问「当前能跑格斗视频的工作流，新会话能直接还原吗」——盘点发现仓库只有方法/规范，实跑资产（v11 提示词、build_v11.py、source_v11 工作流 JSON、部署包、插件）只在本地 `research/` 与服务器。按用户确认做成 `skills/h3-fight-pipeline/assets/fight-v11/`（RESTORE.md + prompt_v11.txt + build_v11.py + wf_to_api.py + base/v11 JSON + deploy 包 + **服务器实部署插件副本**插件 md5 backend `55566f19`/nodes `7c3d36fd`），SKILL.md / README.md 补指针；本机 `research/comfyui-h3-Tela` 经 md5 比对是旧草稿（`bak_20261223_g`）不入包。核查到服务器换端口后在线（vGPU-32GB 空闲、`/opt/tela0522` 0.5.22 与 `/opt/tela061` 0.6.1 均在、权重/LoRA/RefMod/格斗历史产物齐全），但 ComfyUI PID 6964 环境变量无 `TELA_EXECUTABLE` 且插件 `.runtime/` 存在（老坑），已在 RESTORE §6 标注。新增 `notes/2026-12-28-格斗v11复现包.md`、TODO 加 T-14。未完：`TELA_EXECUTABLE` 是否需停服修复待用户定；格斗未在 0.6.1 验证。下一步第一步：用户确认后可停 ComfyUI 按 SOP §1 恢复 0.5.22 环境并重跑 v11 验证复现包。
 - **2026-12-29 08:50（YouTube 发布与旧片可见性核实）**：用户在 Chrome 安装启用 WorkBuddy 扩展后，浏览器自动化接管已登录的 Chrome（内置浏览器实例与 Chrome 会话不互通，扩展是关键桥接）。首次核实：12-26《H3实战 三定法 小脸 拖影 武打 中英双语》`DPZ94TnMVU8` **本来就是公开**、1 次观看、0 评论（Studio 内容页 + 频道公开 RSS 双重确认），0 观看不是可见性问题而是无流量。随后实操上传 12-28 全天复盘片：23MB / 1920×1080 / 6:05，填标题、1282 字英文简介（含章节与 `vbmars/h3`）、设为「不面向儿童」、可见性按用户选择「公开」，发布成功 → `https://www.youtube.com/watch?v=A6x1iRXu_74`（Studio 显示「公开 / 32秒钟前 / 6分钟5秒钟」）。卡点：频道未做手机号验证，自定义缩略图上传与描述可点击外链被拦，故使用视频自动缩略图；书签/README 已回填两条公开链接，TODO 原「YouTube 上传收尾」勾选完成。下一步第一步：若需自定义封面/可点击外链，由用户在 `youtube.com/verify` 完成 +86 验证后再补传；其余等用户定长片 latent 接法或机位层小脸取舍。
 - **2026-12-29 09:40（T-16 8 秒拳法/擒拿验证提示词规范修订）**：按 `h3-fight-pipeline` 重写用户 8s 双人提示词（TAO 红甲 / MIA 蓝甲 / 轨道机库），合并重复绑定与重复音效，修掉「蓝甲吸收锤拳」串装、结尾 hook 与格挡归属矛盾，补齐 180° 轴锁 / SHARPNESS / IMPACT RULES / STRICT MECHANICS / COUNTER-ATTACK / 四拍 `[x.x–y.ys]` / 唯一音效层；`time_budget`、`hit_reality`、`desmear` 全 PASS，`impact_gate` 通用项全过并显式豁免 5 条 v11 源片腿法专属项。新增 `notes/2026-12-29-8秒拳法擒拿提示词规范修订.md`、T-16 勾选完成。未投 GPU、未出片；下一步第一步：用户确认后投片，按 `assets/scorecard.md` V1–V5 抽帧目视判分（重点第 2 拍钩腿倒地力学、第 3 拍红甲归属、第 4 拍起身拖影）。
+- **2026-12-29 09:40（把「一次发一段」写成开场强制提醒）**：用户指出新对话反复犯「连服务器拆成多条短命令」的老毛病。查明根因：`TODO.md` 顶部提醒写在 `>` 引用块里，而 `relay/exp.py print_todo()` 会过滤 `>` 行，开场 `start` 实际看不到；「禁区」行也混在长句里不可执行。修复：在 `relay/exp.py` 定义 `HARD_REMINDER` / `HARD_REMINDER_SHORT`，`cmd_start()` 输出最顶部与 `cmd_handshake()` 握手行下方强制打印（含「合并成一段脚本一次发出、同一目标探测 ≤1 条、禁拆多条短命令与补丁式重试、参数先查官方推荐」）；同步强化 `TODO.md` 顶部与今日禁区行、`README.md` 接手与验收铁律、`skills/experience-relay/SKILL.md` 开场与铁律。未动 GPU 服务器。下一步第一步：新对话开场核对 `exp.py start` / `handshake` 首屏是否出现该提醒，并严格遵守。
