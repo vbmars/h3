@@ -14,6 +14,7 @@
 - **上一节点做到哪**：2026-12-28 全天复盘文档、证据图与中英双语技术分享片已产出并开源；T-13 三组 3s 对照与 2K/4K 上限压测闭环。2026-12-29 已在 YouTube 公开上传全天复盘片（`A6x1iRXu_74`），并核实 12-26 三定法片（`DPZ94TnMVU8`）本来就是公开、1 次观看；两条链接已回填 README。
 - **当前主线**：YouTube 发布收尾已完成；下一步等用户定长片 latent 接法或机位层小脸取舍，不擅自扩线。
 - **禁区 / 别碰**：**【HARD】连服务器/终端一次发一段命令（合并成单段脚本一次发出，同一目标探测 ≤1 条，禁止拆成多条短命令或补丁式重试）**；**用任何 Skill/工具/模型前先翻官网使用说明与官方示例（含输入素材要求、模式互斥、禁忌），参数按官方推荐落值**；不回退或原地升级 `/opt/tela0522`；不再跑全幅 facefix、2MP 原生重渲、未通过目视的 facefix 交付；不挂 pika LoRA（今天全程 handtie + 无 LoRA）；重跑格斗或重启 ComfyUI 前先查 `TELA_EXECUTABLE` 与插件 `.runtime/`（2026-12-28 核查：ComfyUI 进程无该环境变量且 `.runtime/` 存在，勿擅自停服，见 T-15）
+- **上游会话不可见时的模型测试口述交接**：见 `notes/2026-12-29-会话不可见-模型测试口述交接.md`（RunningHub 工作流/API Key 缺失、p81 vs p82、p82 是否 handtie、pika 8 步归一 → T-17）。
 - **开工第一个动作**：读本节 → 读 `notes/2026-12-28-社区口碑提示词与A路线最后一杯重做.md` §5/§6 → 按用户指定目标动手，不擅自扩线。
 
 ## 当前主线
@@ -109,3 +110,4 @@
 - **2026-12-29 10:40（RunningHub 双底座单变量对照）**：用户给两条 RunningHub 输出问哪个更好、p82 是否 handtie。发现 MP4 容器 `comment` tag 内嵌完整 22 节点 ComfyUI prompt（无需 API Key）；两版仅 2 处不同：p81 `everworld_omni_1.0_turbo_fp8_scaled` + `minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16`(0.75)，p82 `handtie_v2_core_turbo_int8_minmaxxed` + `pika_h3_flex_turbo_8step_hd_fl2va`(0.75)。**p82 胜出**（锐度 +14%、动作/光影/身份更清晰）；p82 属 handtie 系但不是本机 `handtie_v2Sing_hybrid_anatomy` 那份。新增 `notes/2026-12-29-RunningHub双底座单变量对照.md`。未完：RunningHub API Key 仍未找回；本机 10 步 handtie_v2Sing 基线未与 p82 做同素材对照。下一步第一步：若用户找回 RunningHub API Key，可拉该工作流 JSON 研究 omni_reference 三图写法。
 
 - **2026-12-29 10:50（handtie + pika 8 步用法归一）**：用户要求把 handtie 用法归一到 GitHub。先按 HARD 纪律核对 Pika-Labs 官方模型卡推荐参数，再新增 `skills/h3-fight-pipeline/references/handtie-pika-turbo.md`，分开 RunningHub `handtie_v2_core`、本机 `handtie_v2Sing` 与 `everworld_omni` 三套底座，写明官方 7 文件选型与参数、p82 实跑配方（strength 0.75 / 10 步 ManualSigmas / er_sde / shift_video 12.2）与官方的偏离、以及本机基线边界。新增 `notes/2026-12-29-handtie-pika8步用法归一.md`、TODO 加 T-17，SKILL.md 与 README 补指针。未完：本机 handtie_v2Sing + pika 8 步未实测；下一步第一步：按 T-17 官方推荐值做单变量 A/B。
+- **2026-12-29 10:50（上游会话不可见·模型测试口述交接）**：新会话找不到当前会话，用户要求把刚才几句模型测试口述告知它。集中写入 `notes/2026-12-29-会话不可见-模型测试口述交接.md` 并在 TODO 顶部挂指针：RunningHub workflow 2130486442573361154 需登录且 API Key 仍未找回（可用 MP4 comment tag 内嵌 prompt 绕过）；p81/p82 单变量对照 p82 胜出（锐度 +14%）；p82 为 handtie_v2_core + pika flex 8step，非本机 handtie_v2Sing；用户加 pika 8 步提速明显，用法已归一（T-17 待本机官方推荐值 A/B）。未完：T-17 / RunningHub API Key 找回。下一步第一步：新会话读本摘要后按指示继续，不重复追问刚才几句。
