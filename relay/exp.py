@@ -90,7 +90,8 @@ def ensure():
 
 def pull():
     ensure()
-    p = git("pull", "--rebase", "--autostash", "origin", "main", check=False)
+    # 不传显式 origin main：PortableGit 下 git pull --rebase origin main 会解析成 rebase 多个分支
+    p = git("pull", "--rebase", "--autostash", check=False)
     if p.returncode != 0:
         sys.stderr.write((p.stderr or p.stdout or "").strip() + "\n")
         raise SystemExit("pull --rebase 失败：可能有冲突，手工解决后 `git rebase --continue`，不要 reset --hard")
