@@ -33,6 +33,6 @@
 ## 补充（2026-12-31 07:12）：「视频表演复刻到 AI 角色」的准确边界
 用户问「给一段人物表演视频能否复刻到 AI 角色 / 自己拍一段能否让 AI 角色跟着表情表演」。按官方 prediction README 的 OpenXR 段核对：
 
-- **成立的部分**：单目视频 → （GLR + GMR + JAX Fitter， /  共享身份 + 时间平滑）→ 383 维表情 PCA →  输出 68 个  blendshape（，如 、、）+ 拟合头姿/视线 → 逐帧后处理（ /  / ）→ 绑定到 OpenXR 兼容 rig（GNMVariant.OPENXR_HEAD、Android XR、Unity、Unreal、Blender）的对应 blendshape 通道。~2.7MB TFLite，本地可商用。
+- **成立的部分**：单目视频 → `fit_gnm_to_video.py`（GLR + GMR + JAX Fitter，`SINGLE_PERSON_VIDEO` / `video_preset()` 共享身份 + 时间平滑）→ 383 维表情 PCA → `OpenXRConversion.pca_to_openxr()` 输出 68 个 `XR_ANDROID_face_tracking` blendshape（`[0,1]`，如 `dimpler_l`、`lip_corner_puller_l`、`eyes_closed_l`）+ 拟合头姿/视线 → 逐帧后处理（`SelectiveSmoothingPostprocessor` / `TonguePostprocessor` / `EyeWinkPostprocessor`）→ 绑定到 OpenXR 兼容 rig（`GNMVariant.OPENXR_HEAD`、Android XR、Unity、Unreal、Blender）的对应 blendshape 通道。~2.7MB TFLite，本地可商用。
 - **不成立/需澄清的部分**：① 迁移的是**表情 + 头姿 + 视线**，不是长相/身份，角色外形由目标资产决定；② 目标角色必须已有对应 68 通道或做映射，否则驱动不了；③ **只覆盖头面部**，无身体姿态/手势/肢体表演——GNM Body 目前仅是参数化模型预览、无配套单目视频预测器；④ 不是端到端 video-to-video 换脸或成片生成，需另在引擎里渲染；⑤ 唇形来自画面像素，不是音频驱动口型同步，也不含语音克隆；⑥ GMR 单帧单脸，人群需外接检测器逐人给 ROI，弱光/遮挡/快速转头表现待实测；⑦ 生物识别/监控、医疗诊断明确禁用。
 - 与 H3 关系：属「表演捕捉/参数驱动」层，不是 H3 修脸/定影/定势的替代；若要用于 H3 生成，需先用引擎把 OpenXR 权重渲染成角色参考视频再接入。
