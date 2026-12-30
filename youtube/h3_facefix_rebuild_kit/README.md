@@ -3,6 +3,12 @@
 > 对应视频：《H3 远景小脸糊了怎么修？4 条路线实测，别再重跑整段》 / *Fix Melted Far Faces in MiniMax H3 — 4 Methods Tested, 1 Real Fix*
 > 面向没参与过的人：**先数脸高，再选路线**；不要一上来就重跑整段或堆分辨率。
 
+## 零、一键下载（无需 git clone）
+
+- **直接下载整包 zip**：[h3_facefix_workflow_kit_v4.zip](https://raw.githubusercontent.com/vbmars/h3/main/youtube/h3_facefix_rebuild_kit/h3_facefix_workflow_kit_v4.zip)
+- **在线逐文件浏览**：[github.com/vbmars/h3/tree/main/youtube/h3_facefix_rebuild_kit](https://github.com/vbmars/h3/tree/main/youtube/h3_facefix_rebuild_kit)
+- 解压后先看 `workflows/README.md` 与 `workflows/00_PREFLIGHT.md`，再按决策卡选对应脚本；`workflows/dsai_h3_tela_ref2va.json` 可直接导入 ComfyUI。
+
 ## 一、决策卡（按脸高与构图约束）
 
 | 条件 | 处方 | 判定依据 |
@@ -38,7 +44,10 @@
 
 | 文件 | 说明 |
 |---|---|
-| `dsai_h3_tela_ref2va.json` | ComfyUI H3 Tela Ref2VA 工作流示例 |
+| `h3_facefix_workflow_kit_v4.zip` | **一键下载整包**（含全部工作流脚本、配方、证据与封面） |
+| `workflows/` | **可直接运行/导入的工作流**：`00_PREFLIGHT.md` 上机 gate、`dsai_h3_tela_ref2va.json` ComfyUI 工作流、`01`–`04` 四条路线脚本/token、`05_autogrow_api_payload.json` 展平键示例 |
+| `thumbnail_v4_1280x720.jpg` | **v4 动效滑块版封面**（同帧 BEFORE｜AFTER，泛痛点大字） |
+| `dsai_h3_tela_ref2va.json` | ComfyUI H3 Tela Ref2VA 工作流示例（根目录副本） |
 | `thumbnail_H3_face_fix_v3_1280x720.jpg` | **v3 封面**：同镜同帧 BEFORE / AFTER（泛痛点大字，无 GiB 数字） |
 | `hook_same_frame.png` | **v3 第一屏**：同帧 1:1 原片 vs Tela 0.6.1 潜空间两阶段 2K（滑块对比） |
 | `thumbnail_H3_face_fix_1280x720.jpg` | v2 封面：12px 远景脸 ↔ 200px+ 近景脸 跨景别对比 |

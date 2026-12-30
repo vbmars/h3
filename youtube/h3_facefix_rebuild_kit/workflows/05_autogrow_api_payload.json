@@ -1,0 +1,5 @@
+{
+  "conditioning": ["8", 0],
+  "ref_images.ref_image_0": ["6", 0],
+  "ref_images.ref_image_1": ["7", 0]
+}
