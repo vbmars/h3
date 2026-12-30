@@ -50,7 +50,9 @@
 ```bash
 # 0) 单次 SSH 连通检查 + 服务器状态（合并成一段，别拆多条）
 #    主机/端口用 <GPU_HOST>:<GPU_PORT>（真实连接信息不入库，向项目主人索取）
-#    检查项：/opt/tela0522 、pgrep ComfyUI + /proc/<pid>/environ 里 TELA_EXECUTABLE、8188 /queue
+#    推荐直接跑 preflight（单次 SSH、只读、T-15 脚本化）：
+#    python ~/.workbuddy/skills/h3-fight-pipeline/scripts/preflight_h3_runtime.py --host <GPU_HOST> --port <GPU_PORT>
+#    BLOCK 即先按 T-15 修法处理，不要提交；人工检查项：/opt/tela0522、TELA_EXECUTABLE、.runtime/、8188 /queue
 # 1) 本地复现工作目录
 mkdir -p ~/fight-v11 && cd ~/fight-v11
 cp -r <本目录>/2026 <本目录>/build_v11.py <本目录>/wf_to_api.py <本目录>/prompt_v11.txt .

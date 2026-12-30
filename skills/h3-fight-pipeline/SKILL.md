@@ -38,7 +38,7 @@ description: |
 
 ### STEP 0 · 锁 L0 基线（先排除配置跑偏）
 
-锁定已出好片的全套参数：checkpoint / quant / sampler / steps / seed / refmod / LoRA / 帧数网格 `17k+5` / `TELA_EXECUTABLE` / ref 图映射 + **原生分辨率（MP）**。一次只改一个变量。拖影和画质差**先核对基线**，不要先怪提示词或加步数；确认是 Face Melt 后按 `references/h3-face-melt-resolution.md` 做「局部原生高分辨率重渲 + Lanczos 下采样」。详见 `references/pipeline-sop.md`。
+锁定已出好片的全套参数：checkpoint / quant / sampler / steps / seed / refmod / LoRA / 帧数网格 `17k+5` / `TELA_EXECUTABLE` / ref 图映射 + **原生分辨率（MP）**。一次只改一个变量。拖影和画质差**先核对基线**，不要先怪提示词或加步数；确认是 Face Melt 后按 `references/h3-face-melt-resolution.md` 做「局部原生高分辨率重渲 + Lanczos 下采样」。详见 `references/pipeline-sop.md`。**提交前先跑只读 preflight**：`python scripts/preflight_h3_runtime.py --host <GPU_HOST> --port <GPU_PORT>`（单次 SSH 合并检查 `TELA_EXECUTABLE`、`.runtime/`、插件 md5、版本、权重、队列、显存，T-15 脚本化；BLOCK 即不得提交）。
 
 ### STEP 1 · 先排时间预算，再写拍（核心）
 
@@ -116,6 +116,7 @@ python $SK/desmear_gate.py <prompt>               # 反拖影禁令 + SHARPNESS 
 - `references/pipeline-sop.md` — ComfyUI H3/Tela 画布工程 SOP、批处理纪律、验收流程
 - `references/handtie-pika-turbo.md` — **handtie + Pika H3 Flex Turbo 8 步用法归一**：官方推荐配方（7 文件选型 / strength 1.0 / CFG 1.0 / shift 6.0|12.0+3.0）、RunningHub p82 实跑配方与偏离标注、本机 handtie_v2Sing 基线边界与 T-17 A/B 计划
 - **长视频 / 长镜头 / latent extend 请看独立 Skill `h3-long-video`**（`~/.workbuddy/skills/h3-long-video/SKILL.md` + `references/extend-vs-windowing.md`）：整镜一次窗口化 141/39/warmup:2:5、57 项补丁、`--extend` 方向与互斥、QC 边界帧差判据
+- `scripts/preflight_h3_runtime.py` — T-15 脚本化只读 preflight：单次 SSH 查 `TELA_EXECUTABLE`/`.runtime/`/插件 md5/0.5.22 版本/权重/队列/显存，三态 PASS/WARN/BLOCK，可选 `--workflow` 校验画布一致性（不修复、不停服）
 - `scripts/time_budget_gate.py` / `hit_reality_gate.py` / `impact_gate.py` / `desmear_gate.py` — 四道发送前机械 gate
 - `assets/prompt-template.txt` — 英文槽位模板（含 SHARPNESS 与 STRICT MECHANICS）
 - `assets/scorecard.md` — 出片目视判分卡（含拖影一票否决）

@@ -2,7 +2,7 @@
 
 ## 1. L0 基线（每次开机必查，一次批处理完成）
 
-把以下检查合并成**单次 SSH 批处理**，一次拿回全部结果：
+把以下检查合并成**单次 SSH 批处理**，一次拿回全部结果；**已脚本化为 `scripts/preflight_h3_runtime.py`**（`--host <GPU_HOST> --port <GPU_PORT> [--workflow <画布JSON>] [--json]`，只读三态 PASS/WARN/BLOCK，BLOCK 时不得提交）。人工核查项如下：
 
 - ComfyUI 进程 PID 与 `/proc/<PID>/environ` 中的 `TELA_EXECUTABLE`
 - 插件目录是否有 `.runtime/` 误下载目录
