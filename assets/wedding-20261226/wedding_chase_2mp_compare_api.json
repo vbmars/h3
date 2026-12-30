@@ -1,0 +1,147 @@
+{
+  "U": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "handtie_v2Sing_hybrid_anatomy_turbo_int8_minmaxxed.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "C": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "type": "minimax"
+    }
+  },
+  "V": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "LR": {
+    "class_type": "BExplainsLoadRefPacksReferences",
+    "inputs": {
+      "filename": "wedding_chase_scene.references.safetensors"
+    }
+  },
+  "H3": {
+    "class_type": "BExplainsRefPackToH3",
+    "inputs": {
+      "model": [
+        "U",
+        0
+      ],
+      "clip": [
+        "C",
+        0
+      ],
+      "references": [
+        "LR",
+        0
+      ],
+      "prompt": "Live-action wedding banquet hall, warm golden light from tall windows, natural balanced exposure, 16:9, locked-off waist-up medium shot, 35mm lens, 24 fps. <Character 1> is the bride and <Character 2> is the groom; <Character 3>, <Character 4>, <Character 5>, <Character 6>, <Character 7> are their friends and family. Playful wedding chase game, seven people stay in waist-to-head framing: 0.0-1.0s the groom steps forward hand in hand with the bride while she laughs and her red scarf sways; 1.0-2.0s <Character 3> and <Character 4> lean in from the left, each making one reaching gesture toward the bride's shoulder; 2.0-3.04s <Character 5> and <Character 6> close in from the right, <Character 7> taps the groom's arm once, everyone freezes in a laughing huddle facing the camera. SHARPNESS: crisp fast-moving limbs, hair and fists, no temporal smear, no trailing ghosts, no double edges, no motion blur, 24 fps. AUDIO: laughter, shoe scuffs on wooden floor, cloth rustle, warm reception room tone, no music.",
+      "negative_prompt": "",
+      "width": 1888,
+      "height": 1088,
+      "length": 73,
+      "auto_outfit": false,
+      "log_performance": true,
+      "allow_raw_prompt": false,
+      "generation_mode": "Video",
+      "vae": [
+        "V",
+        0
+      ]
+    }
+  },
+  "K": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "H3",
+        0
+      ],
+      "seed": 42,
+      "steps": 10,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0,
+      "positive": [
+        "H3",
+        1
+      ],
+      "negative": [
+        "H3",
+        2
+      ],
+      "latent_image": [
+        "H3",
+        3
+      ]
+    }
+  },
+  "D": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "K",
+        0
+      ],
+      "vae": [
+        "H3",
+        5
+      ]
+    }
+  },
+  "AV": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "DA": {
+    "class_type": "VAEDecodeAudio",
+    "inputs": {
+      "samples": [
+        "K",
+        0
+      ],
+      "vae": [
+        "AV",
+        0
+      ]
+    }
+  },
+  "CV": {
+    "class_type": "CreateVideo",
+    "inputs": {
+      "images": [
+        "D",
+        0
+      ],
+      "audio": [
+        "DA",
+        0
+      ],
+      "fps": 24,
+      "bit_depth": "auto",
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none"
+    }
+  },
+  "SV": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "filename_prefix": "video/wedding_chase_2mp_compare",
+      "format": "auto",
+      "codec": "auto",
+      "video": [
+        "CV",
+        0
+      ]
+    }
+  }
+}
