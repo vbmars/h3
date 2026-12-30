@@ -36,3 +36,10 @@
 - **成立的部分**：单目视频 → `fit_gnm_to_video.py`（GLR + GMR + JAX Fitter，`SINGLE_PERSON_VIDEO` / `video_preset()` 共享身份 + 时间平滑）→ 383 维表情 PCA → `OpenXRConversion.pca_to_openxr()` 输出 68 个 `XR_ANDROID_face_tracking` blendshape（`[0,1]`，如 `dimpler_l`、`lip_corner_puller_l`、`eyes_closed_l`）+ 拟合头姿/视线 → 逐帧后处理（`SelectiveSmoothingPostprocessor` / `TonguePostprocessor` / `EyeWinkPostprocessor`）→ 绑定到 OpenXR 兼容 rig（`GNMVariant.OPENXR_HEAD`、Android XR、Unity、Unreal、Blender）的对应 blendshape 通道。~2.7MB TFLite，本地可商用。
 - **不成立/需澄清的部分**：① 迁移的是**表情 + 头姿 + 视线**，不是长相/身份，角色外形由目标资产决定；② 目标角色必须已有对应 68 通道或做映射，否则驱动不了；③ **只覆盖头面部**，无身体姿态/手势/肢体表演——GNM Body 目前仅是参数化模型预览、无配套单目视频预测器；④ 不是端到端 video-to-video 换脸或成片生成，需另在引擎里渲染；⑤ 唇形来自画面像素，不是音频驱动口型同步，也不含语音克隆；⑥ GMR 单帧单脸，人群需外接检测器逐人给 ROI，弱光/遮挡/快速转头表现待实测；⑦ 生物识别/监控、医疗诊断明确禁用。
 - 与 H3 关系：属「表演捕捉/参数驱动」层，不是 H3 修脸/定影/定势的替代；若要用于 H3 生成，需先用引擎把 OpenXR 权重渲染成角色参考视频再接入。
+
+## 补充（2026-12-31 07:20）：找到官方测试视频与验收对照
+用户要求「去找一个适合的视频来测」。查官网 `google.github.io/GNM/prediction/index.html` 发现官方直接公开管线输入视频，为最贴合输入规范且有官方逐帧对照的黄金素材：
+- 首选 `gnm_official_expr_07_input.mp4`（官网 `assets/pipeline/expr_07_input.mp4`，10.000s/1280x720/24fps/H.264/3.69MB）：单人东亚女性正脸近景、均匀光、无遮挡，表情平静→张嘴→瞪眼嘟嘴→大张嘴→吐舌皱眉，覆盖眼部/下半脸/舌/瞳孔通道；官方同帧对照 `expr_07_landmarks_vit_large.mp4` 与 `expr_07_full_mesh_overlay.mp4` 已下载并目视确认网格叠加与原片对齐。
+- 补充 `gnm_official_pose_01_yaw90_pitch60_input.mp4`（10s，大角度转头姿态稳定性压测，表情少）。
+- 独立泛化备选 Coverr `coverr-a-woman-smiling-5560`（7.92s/1280x720/25fps/2.52MB，免署名可商用，无官方对照）。
+- 本机环境实测：Python 3.13.14 + ffmpeg/ffprobe/git 具备；jax/torch/tensorflow/trimesh/mediapy/mitsuba/drjit/gnm 均未安装，故尚未实跑 GNM。交付 `C:/Users/Administrator/WorkBuddy/2026-12-31-06-59-11/gnm_test/测试素材与验收说明.md`（含官方命令、参数出处与验收判据）。下一步：建虚拟环境装 `.[predict-all]` + `libllvm-c19`，用 `--max_frames=48` 烟测。
