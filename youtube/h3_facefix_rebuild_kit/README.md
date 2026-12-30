@@ -39,8 +39,12 @@
 | 文件 | 说明 |
 |---|---|
 | `dsai_h3_tela_ref2va.json` | ComfyUI H3 Tela Ref2VA 工作流示例 |
-| `thumbnail_H3_face_fix_1280x720.jpg` | 同帧左右对比封面（无 GiB 数据卡） |
-| `hook_compare.png` | 12px 远景脸 ↔ 200px+ 近景脸 同帧对比 |
+| `thumbnail_H3_face_fix_v3_1280x720.jpg` | **v3 封面**：同镜同帧 BEFORE / AFTER（泛痛点大字，无 GiB 数字） |
+| `hook_same_frame.png` | **v3 第一屏**：同帧 1:1 原片 vs Tela 0.6.1 潜空间两阶段 2K（滑块对比） |
+| `thumbnail_H3_face_fix_1280x720.jpg` | v2 封面：12px 远景脸 ↔ 200px+ 近景脸 跨景别对比 |
+| `hook_compare.png` | v2 跨景别 12px ↔ 200px+ 对比 |
+| `recipes/00_INDEX.md` | **可复制配方索引**：决策卡 + HQ / Low VRAM 分档 + 官方参数出处 |
+| `recipes/01_official_facefix.md` … `05_comfyui_autogrow.md` | 四条路线 + Autogrow 展平键的可复制命令与失效边界 |
 | `evidence/ev_facefix_1to1.png` | 路线 1：BASE / REFACE 0.55 / OFFICIAL 0.65+spark 放大 1:1 |
 | `evidence/ev_clarity_1to1.png` | 路线 2–3：A 基线 / B 2MP 原生 / C SeedVR2-7B 放大 1:1 |
 | `evidence/ev_lu3s_1to1.png` | 路线 4：BASE / LATENT :6+2 → 2K 放大 1:1 |
