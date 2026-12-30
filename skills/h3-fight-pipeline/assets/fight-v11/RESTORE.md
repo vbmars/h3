@@ -97,3 +97,4 @@ ssh -p <GPU_PORT> root@<GPU_HOST> 'bash -s' < deploy_source_v11_bundle.sh   # �
 - ComfyUI 进程 PID 6964，`python3 main.py --listen 0.0.0.0 --disable-pinned-memory`（已运行约 1h41m）
 - ⚠️ 该进程环境变量里**没有 `TELA_EXECUTABLE`**，且 `custom_nodes/comfyui-h3-Tela/.runtime/` 目录存在 → 重启后 env 丢失，插件可能已回落到 `.runtime` 里自下载的版本；重跑格斗前先按 `references/pipeline-sop.md` §1 检查，必要时「停服 → 删 `.runtime` → 注入 `TELA_EXECUTABLE=/opt/tela0522/bin/tela` 重启」
 - 插件实部署 md5 与 §1 表格一致；`/root/ComfyUI/models/{refmods,loras/minimax-h3}/`、`/appdata/output/video/` 历史格斗产物均在
+- 2026-12-30 上述 L0/T-15 核查已脚本化：`scripts/preflight_h3_runtime.py`（只读、单次 SSH、PASS/WARN/BLOCK），提交前先跑它拿实时状态；本节的 PID/端口仅为历史快照
