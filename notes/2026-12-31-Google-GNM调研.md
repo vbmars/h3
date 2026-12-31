@@ -52,3 +52,7 @@
 2. `drjit 1.6/mitsuba 3.10` 与旧版 `1.0.5/3.6.4` 均报 `jit_llvm_init(): your CPU does not support the fma instruction set, shutting down the LLVM backend` → 官方 `fit_gnm_to_video.py` 第 4 步 Mitsuba 渲染不可用；改写 `G:/gnm_work/run_fit_no_render.py` 保留官方第 1–3 步（video_preset + vit_large + 全部官方 processor）仅去掉渲染。
 3. `ai_edge_litert 2.5.0` 在 GPU 加速探测与 `tensor_buffer.write` 推理阶段反复 `Windows fatal exception: code 0xc000001d`（非法指令），卡在 48 帧跟踪阶段 → 已终止后台任务。**结论：这台机器跑不通 GNM 官方推理栈，需换 AVX2+FMA 的机器（如 GPU 服务器），把 `G:/gnm_work/cache` 权重拷过去即可复用。**
 另记：OpenXR Mapper 依赖 `tensorflow`，`tensorflow 2.22.1 + keras 3.16 + numpy 2.6` 在本机报 `_tf_api_names` 导入错，卸载 TF 后 OpenXR 模块又缺 TF；属待解决项，不影响主线拟合。
+
+## 更正（2026-12-31 08:55）：G 盘环境已整体清理，权重不跨机拷贝
+用户明确要求删除本机 `G:/gnm_work/` 全部安装内容（"从本机往 GPU 拷还不如让 GPU 服务器直接下"）。已删除 venv、uv-python、uv-cache、GNM 源码克隆、3.5GB 权重 cache 与 LLVM 依赖，G 盘无任何 GNM 残留；工作区 `gnm_test/` 官方测试视频与 `Google-GNM研究报告.md` 保留。
+**因此上一条中"把 `G:/gnm_work/cache` 拷过去即可复用"作废**：后续在 GPU 服务器（或 AMD 机器）部署时，直接在该机按官方 quickstart 安装并下载权重即可；如本机代理 502，使用 `hf-mirror.com` 镜像并保留官方 SHA256 校验。选型结论不变：目标机 CPU 必须支持 AVX2 + FMA（Zen 1 / Haswell 之后），否则 LiteRT 会 `0xc000001d` 非法指令、Dr.Jit/Mitsuba 无法启动 LLVM 后端。AMD Zen 系 CPU 满足该指令集条件；AMD GPU 在 ROCm 下 JAX/LiteRT 无官方加速，预计走 CPU 多核，需上机确认。
