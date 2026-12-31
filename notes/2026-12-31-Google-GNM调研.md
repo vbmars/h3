@@ -43,3 +43,12 @@
 - 补充 `gnm_official_pose_01_yaw90_pitch60_input.mp4`（10s，大角度转头姿态稳定性压测，表情少）。
 - 独立泛化备选 Coverr `coverr-a-woman-smiling-5560`（7.92s/1280x720/25fps/2.52MB，免署名可商用，无官方对照）。
 - 本机环境实测：Python 3.13.14 + ffmpeg/ffprobe/git 具备；jax/torch/tensorflow/trimesh/mediapy/mitsuba/drjit/gnm 均未安装，故尚未实跑 GNM。交付 `C:/Users/Administrator/WorkBuddy/2026-12-31-06-59-11/gnm_test/测试素材与验收说明.md`（含官方命令、参数出处与验收判据）。下一步：建虚拟环境装 `.[predict-all]` + `libllvm-c19`，用 `--max_frames=48` 烟测。
+
+## 补充（2026-12-31 08:20）：G 盘环境安装与本机实测结论（CPU 指令集硬阻塞）
+用户要求「装到 G 盘并跑一轮实测」。环境已装到 `G:/gnm_work/`（uv Python 3.12.13 + venv + GNM 克隆；官方 `pip install -e ".[predict-all]"`），权重 3.5GB 已全部下载到 `G:/gnm_work/cache/`（GLR vit_large 1.6GB / GMR vit_large 1.87GB / gnm_head.npz），全部通过 hf-mirror 镜像（本机代理访问 huggingface.co 报 502，仅把本地克隆里的下载域名替换为 hf-mirror.com，SHA256 校验仍生效）。官方 Windows 前置 `LLVM-C.dll` 从 conda-forge `libllvm-c19` 提取，另补 `zstd.dll`、`zlib.dll`（来自 venv 内 h5py）后 `ctypes.WinDLL` 加载成功。
+
+**本机实测未跑通，根因是 CPU 指令集**：`Intel Xeon E5-2670 v2 @ 2.50GHz`（Ivy Bridge，2013）仅支持 AVX，**无 AVX2 / FMA**。三处硬阻塞：
+1. `jaxlib 0.12.2` 要求 AVX2 → 降到 `jax/jaxlib 0.5.3`（最后一个兼容版本）后 `import jax` 与 GNM 拟合模块全部 OK。
+2. `drjit 1.6/mitsuba 3.10` 与旧版 `1.0.5/3.6.4` 均报 `jit_llvm_init(): your CPU does not support the fma instruction set, shutting down the LLVM backend` → 官方 `fit_gnm_to_video.py` 第 4 步 Mitsuba 渲染不可用；改写 `G:/gnm_work/run_fit_no_render.py` 保留官方第 1–3 步（video_preset + vit_large + 全部官方 processor）仅去掉渲染。
+3. `ai_edge_litert 2.5.0` 在 GPU 加速探测与 `tensor_buffer.write` 推理阶段反复 `Windows fatal exception: code 0xc000001d`（非法指令），卡在 48 帧跟踪阶段 → 已终止后台任务。**结论：这台机器跑不通 GNM 官方推理栈，需换 AVX2+FMA 的机器（如 GPU 服务器），把 `G:/gnm_work/cache` 权重拷过去即可复用。**
+另记：OpenXR Mapper 依赖 `tensorflow`，`tensorflow 2.22.1 + keras 3.16 + numpy 2.6` 在本机报 `_tf_api_names` 导入错，卸载 TF 后 OpenXR 模块又缺 TF；属待解决项，不影响主线拟合。
